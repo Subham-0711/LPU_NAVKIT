@@ -1,0 +1,22 @@
+# Development files
+scratch/
+screenshots/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Vercel local files
+.vercel/
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+
+# Logs and system files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

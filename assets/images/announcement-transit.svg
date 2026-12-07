@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="transitBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051919"/>
+      <stop offset="50%" stop-color="#062e2c"/>
+      <stop offset="100%" stop-color="#091b2c"/>
+    </linearGradient>
+    <linearGradient id="emeraldNeon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#00f2fe"/>
+    </linearGradient>
+    <pattern id="transitGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(16, 185, 129, 0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#transitBg)"/>
+  <rect width="100%" height="100%" fill="url(#transitGrid)"/>
+
+  <!-- Glowing aura -->
+  <circle cx="500" cy="120" r="130" fill="url(#emeraldNeon)" opacity="0.18" filter="blur(30px)"/>
+
+  <!-- Road vector lines -->
+  <path d="M0 210 Q250 160 600 210" stroke="#10b981" stroke-width="2" stroke-opacity="0.3" fill="none"/>
+  <path d="M0 225 Q250 175 600 225" stroke="#00f2fe" stroke-width="3" stroke-opacity="0.25" fill="none"/>
+
+  <!-- Shuttle Icon / Silhouette -->
+  <g transform="translate(420, 60)">
+    <rect x="0" y="20" width="130" height="65" rx="14" fill="rgba(15, 23, 42, 0.85)" stroke="#10b981" stroke-width="2"/>
+    <rect x="18" y="32" width="28" height="20" rx="4" fill="#00f2fe" opacity="0.8"/>
+    <rect x="54" y="32" width="28" height="20" rx="4" fill="#00f2fe" opacity="0.8"/>
+    <rect x="90" y="32" width="24" height="20" rx="4" fill="#00f2fe" opacity="0.5"/>
+    <circle cx="32" cy="88" r="14" fill="#070b16" stroke="#10b981" stroke-width="3"/>
+    <circle cx="98" cy="88" r="14" fill="#070b16" stroke="#10b981" stroke-width="3"/>
+    <line x1="0" y1="62" x2="130" y2="62" stroke="#10b981" stroke-width="1" stroke-opacity="0.5"/>
+    <!-- Eco lightning bolt -->
+    <path d="M-15 45 L-5 25 L-9 48 L-1 48 L-12 75 L-8 54 Z" fill="#10b981"/>
+  </g>
+
+  <!-- Typography -->
+  <text x="40" y="75" font-family="'Segoe UI', -apple-system, sans-serif" font-weight="900" font-size="26" fill="#ffffff" letter-spacing="1">ZERO-EMISSION <tspan fill="#10b981">TRANSIT</tspan></text>
+  <text x="40" y="108" font-family="'Segoe UI', -apple-system, sans-serif" font-weight="700" font-size="13" fill="#6ee7b7" letter-spacing="2.5">CAMPUS EV FLEET EXPANSION</text>
+  <text x="40" y="142" font-family="'Segoe UI', -apple-system, sans-serif" font-size="12" fill="#94a3b8">8 New Shuttles • 3.5 Min Headway • Uni-Mall Loop Connected</text>
+
+  <!-- Status pill -->
+  <g transform="translate(40, 168)">
+    <rect width="130" height="28" rx="6" fill="rgba(16, 185, 129, 0.15)" stroke="#10b981" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4" fill="#10b981"/>
+    <text x="28" y="19" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#a7f3d0">FLEET ACTIVE</text>
+  </g>
+</svg>

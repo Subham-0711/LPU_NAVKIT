@@ -1,0 +1,28 @@
+# Development & temporary scratch files
+scratch/
+screenshots/
+scratch_*.py
+percentages.json
+*.png
+!assets/**/*.png
+assets/maps/crops/
+assets/maps/digits/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Vercel local files
+.vercel/
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+
+# Logs and system files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

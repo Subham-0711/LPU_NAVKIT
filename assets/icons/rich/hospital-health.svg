@@ -1,0 +1,26 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="hospGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00e676" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#00b0ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hospGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e676"/>
+      <stop offset="100%" stop-color="#00b0ff"/>
+    </linearGradient>
+    <filter id="hospShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#00e676" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <circle cx="32" cy="32" r="28" fill="url(#hospGlow)"/>
+  <circle cx="32" cy="32" r="26" stroke="url(#hospGrad)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
+  <rect x="11" y="11" width="42" height="42" rx="13" fill="rgba(6, 24, 20, 0.9)" stroke="url(#hospGrad)" stroke-width="1.5"/>
+  
+  <g filter="url(#hospShadow)">
+    <!-- Hospital Medical Cross -->
+    <rect x="28" y="20" width="8" height="24" rx="3" fill="url(#hospGrad)"/>
+    <rect x="20" y="28" width="24" height="8" rx="3" fill="url(#hospGrad)"/>
+    <!-- Center Pure White Heart -->
+    <circle cx="32" cy="32" r="3" fill="#ffffff"/>
+  </g>
+</svg>

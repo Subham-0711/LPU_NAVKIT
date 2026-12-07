@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="avatarGradPriya" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="50%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#00f2fe"/>
+    </linearGradient>
+    <clipPath id="avatarClipPriya">
+      <circle cx="60" cy="60" r="54"/>
+    </clipPath>
+  </defs>
+  <circle cx="60" cy="60" r="58" stroke="url(#avatarGradPriya)" stroke-width="2.5" stroke-dasharray="8 4"/>
+  <circle cx="60" cy="60" r="54" fill="#140f28"/>
+  <g clip-path="url(#avatarClipPriya)">
+    <circle cx="60" cy="46" r="22" fill="#8b5cf6" opacity="0.3"/>
+    <circle cx="60" cy="45" r="19" fill="#c4b5fd"/>
+    <path d="M 38 42 Q 60 16 82 42 Q 76 26 60 26 Q 44 26 38 42 Z" fill="#2e1065"/>
+    <rect x="44" y="44" width="32" height="6" rx="3" fill="#8b5cf6"/>
+    <path d="M 22 105 C 22 80 40 72 60 72 C 80 72 98 80 98 105 Z" fill="#7c3aed" opacity="0.8"/>
+    <path d="M 32 105 C 32 86 46 80 60 80 C 74 80 88 86 88 105 Z" fill="#4c1d95"/>
+  </g>
+  <circle cx="95" cy="92" r="8" fill="#060810" stroke="#8b5cf6" stroke-width="2"/>
+  <circle cx="95" cy="92" r="4" fill="#10b981"/>
+</svg>

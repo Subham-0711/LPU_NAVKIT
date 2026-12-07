@@ -1,0 +1,12 @@
+{
+  "features": [],
+  "links": [
+    {
+      "href": "https://panoramax.openstreetmap.fr/api/",
+      "rel": "root",
+      "title": "Instance catalog",
+      "type": "application/json"
+    }
+  ],
+  "type": "FeatureCollection"
+}

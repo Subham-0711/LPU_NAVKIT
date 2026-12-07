@@ -1,0 +1,63 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "R",
+        "osm_id": 21599790,
+        "osm_key": "amenity",
+        "osm_value": "university",
+        "type": "house",
+        "name": "Lovely Professional University",
+        "street": "Delhi Grand Trunk Road",
+        "city": "Phagwara",
+        "county": "Phagwara Tahsil",
+        "state": "Punjab",
+        "country": "India",
+        "postcode": "144411",
+        "countrycode": "IN",
+        "extent": [
+          75.6973474,
+          31.2607949,
+          75.7091258,
+          31.2457534
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.703277,
+          31.2533133
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "N",
+        "osm_id": 13016757403,
+        "osm_key": "office",
+        "osm_value": "yes",
+        "type": "house",
+        "name": "Lovely Professional University",
+        "street": "G.N.B Road",
+        "locality": "Paltan Baazar",
+        "district": "Ambari",
+        "city": "Guwahati",
+        "county": "Guwahati",
+        "state": "Assam",
+        "country": "India",
+        "postcode": "781015",
+        "countrycode": "IN"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          91.7527292,
+          26.1856077
+        ]
+      }
+    }
+  ]
+}
