@@ -1037,8 +1037,8 @@
         CampusNavigatorModule.map.resize();
         if (!CampusNavigatorModule._hasUserInteractedWithMap) {
           CampusNavigatorModule.map.jumpTo({
-            center: [75.7036, 31.2534],
-            zoom: 15.1,
+            center: [75.7042, 31.2534],
+            zoom: 15.05,
             pitch: 15,
             bearing: 0
           });
@@ -7065,6 +7065,7 @@ const CampusNavigatorModule = {
       if (!this.map) return;
       this.isMapLoaded = true;
       this.addCampusPerimeterLayer();
+      this.addModernCampusStructuresLayer();
       this.initRouteLayers();
       if (this.activeRouteGeoJson) {
         this.renderRouteOnMap(this.activeRouteGeoJson, this.alternativeRoutesGeoJson);
@@ -7101,8 +7102,8 @@ const CampusNavigatorModule = {
       this.map = new maplibregl.Map({
         container: 'cn-maplibre-container',
         style: 'https://tiles.openfreemap.org/styles/liberty',
-        center: [75.7036, 31.2534],
-        zoom: 15.1,
+        center: [75.7042, 31.2534],
+        zoom: 15.05,
         pitch: 15,
         bearing: 0,
         maxPitch: 60,
@@ -7144,6 +7145,7 @@ const CampusNavigatorModule = {
         }
         this.isMapLoaded = true;
         this.addCampusPerimeterLayer();
+        this.addModernCampusStructuresLayer();
         this.initRouteLayers();
         if (this.activeRouteGeoJson) {
           this.renderRouteOnMap(this.activeRouteGeoJson, this.alternativeRoutesGeoJson);
@@ -7192,11 +7194,11 @@ const CampusNavigatorModule = {
         type: 'Polygon',
         coordinates: [[
           [75.7067, 31.2610],
-          [75.7090, 31.2588],
-          [75.7082, 31.2540],
-          [75.7062, 31.2505],
-          [75.7050, 31.2456],
-          [75.6998, 31.2456],
+          [75.7116, 31.2578],
+          [75.7116, 31.2528],
+          [75.7072, 31.2492],
+          [75.7064, 31.2454],
+          [75.6996, 31.2454],
           [75.6994, 31.2515],
           [75.7000, 31.2555],
           [75.7035, 31.2582],
@@ -7231,6 +7233,84 @@ const CampusNavigatorModule = {
           'line-width': 2,
           'line-dasharray': [3, 2],
           'line-opacity': 0.6
+        }
+      });
+    }
+  },
+
+  addModernCampusStructuresLayer: function() {
+    if (!this.map || !this.map.getSource || this.currentMode === 'satellite') return;
+
+    // Newly constructed / expanded LPU buildings visible on satellite that older OSM basemap lacks
+    const extraFootprints = {
+      type: 'FeatureCollection',
+      features: [
+        // Block 56 (South-East of Block 34)
+        {
+          type: 'Feature',
+          geometry: { type: 'Polygon', coordinates: [[[75.70525, 31.25005], [75.70615, 31.25005], [75.70615, 31.25075], [75.70525, 31.25075], [75.70525, 31.25005]]] },
+          properties: { height: 22, kind: 'building' }
+        },
+        // Block 57 (East of Block 53 Academic Crescent)
+        {
+          type: 'Feature',
+          geometry: { type: 'Polygon', coordinates: [[[75.70495, 31.24665], [75.70605, 31.24665], [75.70605, 31.24705], [75.70495, 31.24705], [75.70495, 31.24665]]] },
+          properties: { height: 20, kind: 'building' }
+        },
+        // Block 58 (Technical & Innovation Wing east of Block 32-33)
+        {
+          type: 'Feature',
+          geometry: { type: 'Polygon', coordinates: [[[75.70535, 31.25145], [75.70605, 31.25145], [75.70605, 31.25215], [75.70535, 31.25215], [75.70535, 31.25145]]] },
+          properties: { height: 18, kind: 'building' }
+        },
+        // Baldev Raj Mittal Unipolis Mega Auditorium
+        {
+          type: 'Feature',
+          geometry: { type: 'Polygon', coordinates: [[[75.70810, 31.25835], [75.70900, 31.25835], [75.70900, 31.25905], [75.70810, 31.25905], [75.70810, 31.25835]]] },
+          properties: { height: 24, kind: 'building' }
+        },
+        // BH-8 & South Hostel Expansion
+        {
+          type: 'Feature',
+          geometry: { type: 'Polygon', coordinates: [[[75.70210, 31.24940], [75.70280, 31.24940], [75.70280, 31.24990], [75.70210, 31.24990], [75.70210, 31.24940]]] },
+          properties: { height: 26, kind: 'building' }
+        },
+        // LPU East Athletics Stadium Track
+        {
+          type: 'Feature',
+          geometry: { type: 'Polygon', coordinates: [[[75.70985, 31.25380], [75.71105, 31.25380], [75.71105, 31.25580], [75.70985, 31.25580], [75.70985, 31.25380]]] },
+          properties: { height: 2, kind: 'stadium' }
+        }
+      ]
+    };
+
+    if (!this.map.getSource('lpu-modern-structures-source')) {
+      this.map.addSource('lpu-modern-structures-source', {
+        type: 'geojson',
+        data: extraFootprints
+      });
+
+      this.map.addLayer({
+        id: 'lpu-modern-stadium-fill',
+        type: 'fill',
+        source: 'lpu-modern-structures-source',
+        filter: ['==', ['get', 'kind'], 'stadium'],
+        paint: {
+          'fill-color': '#bbf7d0',
+          'fill-opacity': 0.75
+        }
+      });
+
+      this.map.addLayer({
+        id: 'lpu-modern-buildings-3d',
+        type: 'fill-extrusion',
+        source: 'lpu-modern-structures-source',
+        filter: ['==', ['get', 'kind'], 'building'],
+        paint: {
+          'fill-extrusion-color': '#cbd5e1',
+          'fill-extrusion-height': ['get', 'height'],
+          'fill-extrusion-base': 0,
+          'fill-extrusion-opacity': 0.85
         }
       });
     }
@@ -7341,6 +7421,7 @@ const CampusNavigatorModule = {
 
     const rebindLayers = () => {
       this.addCampusPerimeterLayer();
+      this.addModernCampusStructuresLayer();
       this.initRouteLayers();
       if (this.activeRouteGeoJson) {
         this.renderRouteOnMap(this.activeRouteGeoJson, this.alternativeRoutesGeoJson);
@@ -7525,8 +7606,8 @@ const CampusNavigatorModule = {
   resetMap: function() {
     if (this.currentMode !== 'site-plan' && this.map) {
       this.map.flyTo({
-        center: [75.7036, 31.2534],
-        zoom: 15.1,
+        center: [75.7042, 31.2534],
+        zoom: 15.05,
         pitch: 15,
         bearing: 0,
         essential: true

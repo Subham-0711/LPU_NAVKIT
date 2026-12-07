@@ -2,22 +2,22 @@
  * LPU NavKit — Verified Campus Building & Spatial Database
  * 
  * Authoritative dataset synchronized by Admin Campus Map Editor.
- * Last updated: 2026-12-07T19:09:38.665Z
- * Total buildings: 54
+ * Last updated: 2026-12-07T19:27:51.532Z
+ * Total buildings: 62
  */
 
 const LPU_CAMPUS_BOUNDS = {
   "center": [
-    75.7036,
+    75.7042,
     31.2534
   ],
-  "defaultZoom": 15.2,
+  "defaultZoom": 15.05,
   "minZoom": 14,
   "maxZoom": 19.5,
   "bbox": [
     75.699,
     31.245,
-    75.7095,
+    75.712,
     31.2615
   ]
 };
@@ -65,7 +65,7 @@ const LPU_CAMPUS_BUILDINGS = [
       }
     ],
     "isAssigned": true,
-    "lastModified": "2026-12-07T19:09:38.665Z"
+    "lastModified": "2026-12-07T19:27:51.532Z"
   },
   {
     "id": "b02",
@@ -456,7 +456,7 @@ const LPU_CAMPUS_BUILDINGS = [
       }
     ],
     "isAssigned": true,
-    "lastModified": "2026-12-07T19:09:30.876Z"
+    "lastModified": "2026-12-07T19:27:43.782Z"
   },
   {
     "id": "b11",
@@ -636,10 +636,10 @@ const LPU_CAMPUS_BUILDINGS = [
     "shortCode": "15",
     "blockNumber": 15,
     "pinBadge": "15",
-    "name": "15 - Lovely Mall",
-    "officialLpuTitle": "15 - Lovely Mall",
+    "name": "15 - Lovely Mall (Uni-Mall)",
+    "officialLpuTitle": "15 - Lovely Mall (Uni-Mall)",
     "category": "Dining & Retail",
-    "tag": "15 - Lovely Mall",
+    "tag": "Uni-Mall • Student Hub",
     "location": "Central Commercial Promenade",
     "coordinates": [
       75.704968,
@@ -1586,10 +1586,10 @@ const LPU_CAMPUS_BUILDINGS = [
     "shortCode": "37",
     "blockNumber": 37,
     "pinBadge": "37",
-    "name": "37 - Engineering",
-    "officialLpuTitle": "37 - Engineering",
+    "name": "37 - Engineering & Central Library",
+    "officialLpuTitle": "37 - Engineering & Central Library",
     "category": "Academic & Depts",
-    "tag": "37 - Engineering",
+    "tag": "Central Library • Block 37",
     "location": "Inner Engineering Crescent — North Center",
     "coordinates": [
       75.703565,
@@ -2009,7 +2009,7 @@ const LPU_CAMPUS_BUILDINGS = [
       }
     ],
     "isAssigned": true,
-    "lastModified": "2026-12-07T19:09:30.882Z"
+    "lastModified": "2026-12-07T19:27:43.784Z"
   },
   {
     "id": "b51",
@@ -2331,6 +2331,326 @@ const LPU_CAMPUS_BUILDINGS = [
     ],
     "isAssigned": true,
     "lastModified": "2026-12-07T19:07:31.131Z"
+  },
+  {
+    "id": "b56",
+    "code": "Block 56",
+    "shortCode": "56",
+    "blockNumber": 56,
+    "pinBadge": "56",
+    "name": "56 - Bioengineering & Polytechnic",
+    "officialLpuTitle": "56 - Bioengineering & Polytechnic",
+    "category": "Academic & Depts",
+    "tag": "Biosciences • Polytechnic • New Wing",
+    "location": "South-East Academic Expansion (Near Block 34)",
+    "coordinates": [
+      75.7057,
+      31.2504
+    ],
+    "sitePlanGrid": "Site Plan Grid E-5",
+    "sitePlanPos": {
+      "top": "57.5%",
+      "left": "24.5%"
+    },
+    "description": "Newer multi-story academic block housing School of Bioengineering & Biosciences, Polytechnic classrooms, research labs, and student food court.",
+    "amenities": [
+      "Biotech Labs",
+      "Polytechnic Wing",
+      "A.O. Office",
+      "Cafeteria"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "description": "A.O. Block 56, Admissions Helpdesk & Biosciences Lobby"
+      },
+      {
+        "level": "1st - 4th Floor",
+        "description": "Bioengineering Labs, Bioinformatics & Lecture Halls"
+      },
+      {
+        "level": "5th - 8th Floor",
+        "description": "Polytechnic & Applied Science Faculty Cabins"
+      }
+    ],
+    "isAssigned": true,
+    "lastModified": "2026-12-07T19:26:14.791Z"
+  },
+  {
+    "id": "b57",
+    "code": "Block 57",
+    "shortCode": "57",
+    "blockNumber": 57,
+    "pinBadge": "57",
+    "name": "57 - Agriculture & Applied Sciences",
+    "officialLpuTitle": "57 - Agriculture & Applied Sciences",
+    "category": "Academic & Depts",
+    "tag": "Agriculture • Research • New Wing",
+    "location": "South Campus Academic Expansion (East of Block 53)",
+    "coordinates": [
+      75.70545,
+      31.24685
+    ],
+    "sitePlanGrid": "Site Plan Grid F-6",
+    "sitePlanPos": {
+      "top": "24.5%",
+      "left": "26.5%"
+    },
+    "description": "Modern academic block east of the Academic Crescent serving School of Agriculture, Agronomy Labs, and large examination halls.",
+    "amenities": [
+      "Agronomy Labs",
+      "Smart Classrooms",
+      "Exam Hall",
+      "Wi-Fi"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "description": "School of Agriculture Reception & Soil Testing Labs"
+      },
+      {
+        "level": "1st - 6th Floor",
+        "description": "Lecture Theatres, Research Chambers & Seminar Rooms"
+      }
+    ],
+    "isAssigned": true,
+    "lastModified": "2026-12-07T19:26:14.792Z"
+  },
+  {
+    "id": "b58",
+    "code": "Block 58",
+    "shortCode": "58",
+    "blockNumber": 58,
+    "pinBadge": "58",
+    "name": "58 - Innovation & Technical Labs",
+    "officialLpuTitle": "58 - Innovation & Technical Labs",
+    "category": "Academic & Depts",
+    "tag": "SAEINDIA • Robotics • Startup Wing",
+    "location": "East Engineering Plaza (Near Block 32-33)",
+    "coordinates": [
+      75.7057,
+      31.2518
+    ],
+    "sitePlanGrid": "Site Plan Grid E-4",
+    "sitePlanPos": {
+      "top": "53.5%",
+      "left": "22.0%"
+    },
+    "description": "Newer technical innovation & student engineering chapter wing housing SAEINDIA workshops, robotics prototypes, and project bays.",
+    "amenities": [
+      "Robotics Bay",
+      "SAE Workshop",
+      "3D Printing Lab",
+      "Project Studio"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "description": "Automotive & SAEINDIA Fabrication Bay"
+      },
+      {
+        "level": "1st - 3rd Floor",
+        "description": "Innovation Studios, Startup Incubation & Testing Labs"
+      }
+    ],
+    "isAssigned": true,
+    "lastModified": "2026-12-07T19:26:14.792Z"
+  },
+  {
+    "id": "unipolis",
+    "code": "Unipolis",
+    "shortCode": "UP",
+    "blockNumber": null,
+    "pinBadge": "UP",
+    "name": "Baldev Raj Mittal Unipolis",
+    "officialLpuTitle": "Baldev Raj Mittal Unipolis",
+    "category": "Auditoriums & Public",
+    "tag": "Mega Arena • Convocation • Events",
+    "location": "North-East Campus Near Main Gate 1",
+    "coordinates": [
+      75.70855,
+      31.25865
+    ],
+    "sitePlanGrid": "Site Plan Grid B-1",
+    "sitePlanPos": {
+      "top": "81.0%",
+      "left": "41.0%"
+    },
+    "description": "Massive 10,000+ capacity indoor mega auditorium & convention arena hosting convocations, Youth Vibe, induction ceremonies, and national expos.",
+    "amenities": [
+      "10,000+ Seating",
+      "AC Convention Hall",
+      "Exhibition Plaza",
+      "Main Stage"
+    ],
+    "floors": [
+      {
+        "level": "Main Arena",
+        "description": "Grand Indoor Auditorium & Mega Convocation Floor"
+      },
+      {
+        "level": "Concourse",
+        "description": "Exhibition Gallery, VIP Lounge & Registration Desks"
+      }
+    ],
+    "isAssigned": true,
+    "lastModified": "2026-12-07T19:26:14.792Z"
+  },
+  {
+    "id": "bh7",
+    "code": "BH-7",
+    "shortCode": "BH7",
+    "blockNumber": null,
+    "pinBadge": "BH7",
+    "name": "Boys Hostel 7 (BH-7)",
+    "officialLpuTitle": "Boys Hostel 7 (BH-7)",
+    "category": "Hostels & Living",
+    "tag": "Hostel • Dining Mess • Residences",
+    "location": "West Residential Sector (North-East of BH-1)",
+    "coordinates": [
+      75.7016,
+      31.252
+    ],
+    "sitePlanGrid": "Site Plan Grid C-4",
+    "sitePlanPos": {
+      "top": "34.5%",
+      "left": "47.0%"
+    },
+    "description": "Expanded high-rise Boys Hostel 7 complex with biometric entry, dining mess, laundry, and indoor recreation rooms.",
+    "amenities": [
+      "Biometric Access",
+      "Dining Mess",
+      "Reading Room",
+      "24/7 Security"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "description": "Warden Office, Mess Hall & Common Lounge"
+      },
+      {
+        "level": "1st - 9th Floor",
+        "description": "Student Residential Rooms & Study Bays"
+      }
+    ],
+    "isAssigned": true,
+    "lastModified": "2026-12-07T19:26:14.792Z"
+  },
+  {
+    "id": "bh8",
+    "code": "BH-8",
+    "shortCode": "BH8",
+    "blockNumber": null,
+    "pinBadge": "BH8",
+    "name": "Boys Hostel 8 (BH-8)",
+    "officialLpuTitle": "Boys Hostel 8 (BH-8)",
+    "category": "Hostels & Living",
+    "tag": "Hostel • New Wing • Residences",
+    "location": "South-Central Residential Sector (North of Gurudwara)",
+    "coordinates": [
+      75.70245,
+      31.24965
+    ],
+    "sitePlanGrid": "Site Plan Grid D-5",
+    "sitePlanPos": {
+      "top": "31.5%",
+      "left": "34.5%"
+    },
+    "description": "Newer Boys Hostel 8 apartment-style residential complex near Gurudwara Sahib and Boys Hostel 5.",
+    "amenities": [
+      "AC & Non-AC Rooms",
+      "Mess & Tuck Shop",
+      "Gym",
+      "Wi-Fi"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "description": "Reception, Mess & Student Tuck Shop"
+      },
+      {
+        "level": "1st - 8th Floor",
+        "description": "Residential Apartments & Common Study Rooms"
+      }
+    ],
+    "isAssigned": true,
+    "lastModified": "2026-12-07T19:26:14.792Z"
+  },
+  {
+    "id": "gh7",
+    "code": "GH-7",
+    "shortCode": "GH7",
+    "blockNumber": null,
+    "pinBadge": "GH7",
+    "name": "Girls Hostel 7 (GH-7)",
+    "officialLpuTitle": "Girls Hostel 7 (GH-7)",
+    "category": "Hostels & Living",
+    "tag": "Girls Hostel • New Wing • Residences",
+    "location": "West Hostel Belt (North of GH-5 & GH-6)",
+    "coordinates": [
+      75.7009,
+      31.25465
+    ],
+    "sitePlanGrid": "Site Plan Grid B-3",
+    "sitePlanPos": {
+      "top": "42.0%",
+      "left": "53.0%"
+    },
+    "description": "Modern Girls Hostel 7 residential wing near LSB and Girls Hostel 5-6 with 24/7 security, mess, and wellness facilities.",
+    "amenities": [
+      "24/7 Security",
+      "Dining Mess",
+      "Fitness Zone",
+      "Medical Desk"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "description": "Warden Desk, Mess & Visitor Lounge"
+      },
+      {
+        "level": "1st - 8th Floor",
+        "description": "Residential Suites & Reading Halls"
+      }
+    ],
+    "isAssigned": true,
+    "lastModified": "2026-12-07T19:26:14.792Z"
+  },
+  {
+    "id": "east_stadium",
+    "code": "Stadium",
+    "shortCode": "ST",
+    "blockNumber": null,
+    "pinBadge": "🏟️",
+    "name": "LPU Athletics Stadium & Helipad",
+    "officialLpuTitle": "LPU Athletics Stadium & Helipad",
+    "category": "Sports & Recreation",
+    "tag": "Track & Field • Helipad • Athletics",
+    "location": "East Campus Sports Complex (Off NH-44)",
+    "coordinates": [
+      75.71045,
+      31.2548
+    ],
+    "sitePlanGrid": "Site Plan Grid G-3",
+    "sitePlanPos": {
+      "top": "65.0%",
+      "left": "68.0%"
+    },
+    "description": "Full-scale 400m athletics track, cricket & football stadium complex, and university helipad located on the eastern campus grounds.",
+    "amenities": [
+      "400m Track",
+      "Cricket & Football Turf",
+      "Helipad",
+      "Pavilion"
+    ],
+    "floors": [
+      {
+        "level": "Ground Level",
+        "description": "Main Athletic Arena, Track & Helipad Landing Pad"
+      }
+    ],
+    "isAssigned": true,
+    "lastModified": "2026-12-07T19:26:14.792Z"
   }
 ];
 
