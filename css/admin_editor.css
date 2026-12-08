@@ -173,11 +173,19 @@ body.admin-mode-active {
   overflow: hidden !important;
 }
 
+body.admin-mode-active #desktop-banner,
+body.admin-mode-active .app-topbar,
+body.admin-mode-active .campus-grid-status,
+body.admin-mode-active .bottom-nav-bar {
+  display: none !important;
+}
+
 body.admin-mode-active .app-viewport {
   max-width: 100vw !important;
   width: 100vw !important;
   min-height: 100vh !important;
   height: 100vh !important;
+  height: 100dvh !important;
   margin: 0 !important;
   border-radius: 0 !important;
   border: none !important;
@@ -189,6 +197,8 @@ body.admin-mode-active #dashboard-screen {
   max-width: 100vw !important;
   width: 100vw !important;
   height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
   margin: 0 !important;
   padding: 0 !important;
   transform: none !important;
@@ -276,18 +286,101 @@ body.admin-mode-active .cn-floating-controls {
 
 @media (max-width: 900px) {
   .admin-editor-topbar {
-    max-width: calc(100vw - 32px);
-    padding: 6px 12px;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-width: calc(100vw - 16px) !important;
+    padding: 5px 8px;
     gap: 6px;
     font-size: 0.72rem;
+    flex-wrap: nowrap;
+    border-radius: 18px;
+  }
+  .admin-editor-topbar > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .admin-editor-topbar .admin-badge {
+    padding: 3px 8px;
+    font-size: 0.66rem;
+  }
+  .admin-editor-topbar .admin-status-indicator {
+    padding: 0 6px;
+    font-size: 0.7rem;
+  }
+  .admin-editor-topbar .admin-btn {
+    padding: 5px 9px;
+    font-size: 0.7rem;
   }
   .admin-editor-drawer {
-    width: calc(100vw - 32px);
-    right: 16px;
-    left: 16px;
+    width: auto;
+    right: 8px;
+    left: 8px;
     top: auto;
-    bottom: 16px;
-    max-height: 70vh;
+    bottom: 8px;
+    max-width: calc(100vw - 16px);
+    max-height: 48dvh;
+    overflow-y: auto;
+    border-radius: 16px;
+  }
+  .admin-editor-drawer.collapsed {
+    transform: translateY(calc(100% + 24px));
+    opacity: 0;
+    pointer-events: none;
+  }
+  .admin-drawer-header {
+    padding: 10px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: rgba(10, 15, 29, 0.98);
+  }
+  .admin-inspector-card {
+    margin: 8px 10px;
+    padding: 10px 12px;
+  }
+  .admin-buildings-list {
+    min-height: 160px;
+    padding: 4px 10px 12px;
+  }
+  body.admin-mode-active .cn-floating-controls {
+    top: 56px !important;
+    right: 8px !important;
+    left: auto !important;
+    bottom: auto !important;
+    gap: 5px !important;
+  }
+  body.admin-mode-active .cn-floating-controls .cn-ctrl-btn {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  body.admin-mode-active .toast-container {
+    bottom: auto !important;
+    top: 56px !important;
+    left: 8px !important;
+    right: 54px !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: calc(100vw - 64px) !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .admin-editor-topbar .admin-cursor-coords {
+    display: none;
+  }
+  .admin-touch-add-banner {
+    top: 56px;
+    left: 8px;
+    right: 52px;
+    transform: none;
+    max-width: calc(100vw - 60px);
+    padding: 8px 10px;
+    font-size: 0.72rem;
+  }
+  .admin-coords-grid {
+    gap: 6px;
   }
 }
 

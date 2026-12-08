@@ -2100,7 +2100,7 @@ body.desktop-expanded .app-viewport {
   position: absolute;
   top: 14px;
   bottom: 14px;
-  left: 20px;
+  left: 52px;
   width: 2px;
   background: linear-gradient(180deg, var(--neon-cyan) 0%, rgba(139, 92, 246, 0.4) 70%, transparent 100%);
   pointer-events: none;
@@ -2109,13 +2109,13 @@ body.desktop-expanded .app-viewport {
 .timeline-item {
   position: relative;
   display: flex;
-  gap: 16px;
+  gap: 22px;
 }
 
 .timeline-time-badge {
   width: 42px;
   flex-shrink: 0;
-  text-align: right;
+  text-align: left;
   padding-top: 10px;
   font-size: 0.72rem;
   font-family: var(--font-mono);
@@ -2125,7 +2125,7 @@ body.desktop-expanded .app-viewport {
 
 .timeline-node-dot {
   position: absolute;
-  left: 17px;
+  left: 49px;
   top: 14px;
   width: 8px;
   height: 8px;
@@ -8696,8 +8696,12 @@ body.high-contrast-mode .prof-account-card {
 }
 
 /* Individual Notification Card */
+.notif-cards-list .notif-card,
 .notif-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
   background: rgba(15, 23, 42, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
@@ -8706,6 +8710,7 @@ body.high-contrast-mode .prof-account-card {
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
   overflow: hidden;
+  min-width: 0;
 }
 
 .notif-card:hover {
@@ -13005,4 +13010,375 @@ body.high-contrast-mode .prof-account-card {
     border-radius: 0 !important;
   }
 }
+
+/* ========================================================================== */
+/* MOBILE & SMALL PHONE DISPLAY FIT ENHANCEMENTS (<= 768px / 320px-480px)     */
+/* ========================================================================== */
+@media (max-width: 768px) {
+  /* Remove desktop preview banner on phones to reclaim full viewport height */
+  .desktop-banner {
+    display: none !important;
+  }
+
+  /* Lock shell strictly to mobile viewport so bottom navigation stays pinned */
+  .app-viewport {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+  }
+
+  #splash-screen.active,
+  #login-screen.active {
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  #dashboard-screen,
+  #dashboard-screen.active {
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+    flex: 1 1 100% !important;
+    overflow: hidden !important;
+  }
+
+  /* Crisp compact single-row top header bar on phone screens */
+  .app-topbar {
+    height: 52px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .topbar-user {
+    min-width: 0;
+    flex: 1;
+    gap: 8px;
+  }
+
+  .user-avatar-badge,
+  .topbar-avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .user-meta {
+    min-width: 0;
+  }
+
+  .user-greeting {
+    font-size: 0.64rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .user-name {
+    font-size: 0.84rem;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-actions {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .topbar-onb-btn {
+    padding: 4px 8px;
+    font-size: 0.68rem;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .live-clock-pill {
+    padding: 4px 8px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .clock-display {
+    font-size: 0.68rem;
+  }
+
+  .icon-btn,
+  .topbar-profile-quick-btn {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .campus-grid-status {
+    padding: 4px 10px;
+    font-size: 0.66rem;
+    gap: 6px;
+  }
+
+  .status-left {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dashboard-body-layout {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden !important;
+  }
+
+  .main-content-scroll {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    padding: 12px 12px 18px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  .tab-pane,
+  .tab-pane > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Bottom navigation pinned reliably inside viewport */
+  .bottom-nav-bar {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    flex-shrink: 0 !important;
+    height: 58px !important;
+    padding: 2px 4px !important;
+    z-index: 40;
+  }
+
+  /* Home & Notification layout containment on phone screens */
+  .home-welcome-card {
+    overflow: hidden;
+  }
+
+  .home-recent-searches-bar {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .home-announcements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .notif-header-bar,
+  .help-header-bar,
+  .prof-header-bar,
+  .onb-header-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .notif-card-header,
+  .notif-card-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .onb-nav-bar,
+  .help-nav-bar {
+    margin: -12px -12px 14px -12px !important;
+    padding: 10px 12px !important;
+    gap: 6px;
+  }
+
+  /* Campus Navigator fills remaining phone height cleanly */
+  body.cn-tab-active .main-content-scroll {
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body.cn-tab-active #tab-campus-navigator.cn-immersive-workspace {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    flex: 1 1 100% !important;
+    border-radius: 0 !important;
+  }
+
+  .cn-floating-top-bar {
+    top: 8px !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-width: calc(100% - 16px) !important;
+    gap: 6px !important;
+  }
+
+  .cn-search-pill-card {
+    padding: 4px 6px !important;
+    gap: 4px !important;
+    border-radius: 24px !important;
+  }
+
+  .cn-pill-btn {
+    width: 32px !important;
+    height: 32px !important;
+    flex-shrink: 0;
+  }
+
+  .cn-pill-input {
+    font-size: 0.82rem !important;
+  }
+
+  .cn-pill-directions-btn {
+    padding: 0 10px !important;
+    height: 30px !important;
+    font-size: 0.72rem !important;
+    gap: 4px !important;
+  }
+
+  .cn-mode-pills-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 2px !important;
+    gap: 2px !important;
+  }
+
+  .cn-mode-pill {
+    padding: 5px 7px !important;
+    font-size: 0.66rem !important;
+    gap: 3px !important;
+    flex-shrink: 0;
+  }
+
+  /* Keep controls cleanly visible above bottom nav on phones */
+  .cn-floating-controls {
+    bottom: 12px !important;
+    right: 8px !important;
+    gap: 5px !important;
+  }
+
+  .cn-ctrl-btn {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .cn-drawer-restore-tab {
+    bottom: 30px !important;
+    left: 8px !important;
+  }
+
+  .cn-floating-footer {
+    bottom: 4px !important;
+    left: 8px !important;
+    right: 54px !important;
+    max-width: calc(100% - 62px) !important;
+    padding: 2px 8px !important;
+    font-size: 0.58rem !important;
+  }
+
+  .cn-floating-footer #cn-source-text {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+
+  .cn-nav-drawer {
+    height: 55% !important;
+    max-height: 55% !important;
+    z-index: 60 !important;
+  }
+
+  /* Site Plan aspect-ratio preservation on portrait phones */
+  .cn-map-stage {
+    overflow: auto !important;
+    padding: 8px !important;
+  }
+
+  .cn-site-plan-wrapper {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+
+  /* Google Maps HUD & bottom place/route sheets sized for phones */
+  .gmaps-route-card,
+  .gmaps-place-card {
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-width: none !important;
+    bottom: 10px !important;
+    padding: 14px !important;
+    max-height: 54% !important;
+  }
+
+  .gmaps-nav-top-bar {
+    top: 8px !important;
+    width: calc(100% - 16px) !important;
+    padding: 10px 12px !important;
+    gap: 10px !important;
+  }
+
+  .gmaps-nav-bottom-bar {
+    bottom: 10px !important;
+    width: calc(100% - 16px) !important;
+    padding: 10px 14px !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .notif-segment-control {
+    gap: 6px;
+    padding: 4px;
+  }
+
+  .notif-seg-btn {
+    padding: 8px 6px;
+    font-size: 0.74rem;
+    gap: 4px;
+    flex-wrap: wrap;
+    text-align: center;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .live-clock-pill {
+    display: none;
+  }
+
+  .status-sep,
+  .status-detail {
+    display: none;
+  }
+
+  .cn-pill-btn-text {
+    display: none;
+  }
+
+  .cn-pill-directions-btn {
+    padding: 0 !important;
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+  }
+}
+
 
