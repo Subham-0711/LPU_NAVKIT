@@ -22,192 +22,30 @@
   <div class="cyber-glow-orb orb-3" aria-hidden="true"></div>
   <div class="cyber-grid-overlay" aria-hidden="true"></div>
 
-  <!-- Desktop Preview Toolbar (Optional viewport mode for widescreen presentations) -->
-  <header class="desktop-banner" id="desktop-banner">
-    <div class="banner-content">
-      <div class="banner-badge">
-        <span class="pulse-dot"></span>
-        <span>LPU NavKit • Futuristic University Super-App [Prototype v1.0]</span>
-      </div>
-      <div class="banner-actions">
-        <span class="banner-disclaimer">⚠️ Simulated Concept Demo • Not Official University Data</span>
-        <button type="button" class="view-toggle-btn" id="toggle-device-frame-btn" title="Toggle Mobile Mockup Frame on Desktop">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"></rect><line x1="12" y1="18" x2="12" y2="18.01"></line></svg>
-          <span id="frame-toggle-label">Mobile Frame View</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
   <!-- Application Shell Wrapper -->
   <div class="app-viewport" id="app-viewport">
     
     <!-- ============================================== -->
-    <!-- SCREEN 1: SPLASH SCREEN                        -->
-    <!-- ============================================== -->
-    <section class="screen" id="splash-screen" style="display:none;" aria-label="Welcome Splash Screen">
-      <div class="splash-container">
-        <!-- Hologram Hex Core -->
-        <div class="splash-hologram">
-          <div class="holo-ring holo-ring-outer"></div>
-          <div class="holo-ring holo-ring-inner"></div>
-          <div class="holo-core">
-            <img src="assets/icons/logo.svg" alt="LPU NavKit Emblem" class="splash-logo">
-          </div>
-          <div class="holo-radar-sweep"></div>
-        </div>
-
-        <div class="splash-brand">
-          <h1 class="brand-title">LPU <span class="gradient-text">NavKit</span></h1>
-          <p class="brand-subtitle">Campus Navigation &amp; Student Matrix</p>
-          <div class="demo-tag">PROTOTYPE SIMULATION</div>
-        </div>
-
-        <!-- Telemetry & Loading Progress -->
-        <div class="splash-telemetry">
-          <div class="telemetry-log" id="splash-status-text">Synchronizing Campus Satellite Grid...</div>
-          <div class="progress-bar-container">
-            <div class="progress-bar-fill" id="splash-progress"></div>
-          </div>
-          <div class="telemetry-meta">
-            <span class="telemetry-node">NODE: PHAGWARA-26</span>
-            <span class="telemetry-percent" id="splash-percent">0%</span>
-          </div>
-        </div>
-
-        <!-- Skip / Instant Entry -->
-        <button type="button" class="btn btn-secondary splash-enter-btn" id="splash-skip-btn">
-          <span>Enter Portal</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
-
-        <footer class="splash-disclaimer">
-          Concept student design prototype. All schedules and routes are mock representations.
-        </footer>
-      </div>
-    </section>
-
-    <!-- ============================================== -->
-    <!-- SCREEN 2: LOGIN SCREEN                         -->
-    <!-- ============================================== -->
-    <section class="screen" id="login-screen" aria-label="Portal Login">
-      <div class="login-wrapper">
-        <!-- Decorative Header -->
-        <div class="login-header">
-          <div class="app-mini-brand">
-            <img src="assets/icons/logo.svg" alt="NavKit Logo" class="mini-logo">
-            <span class="mini-title">LPU <span class="gradient-text">NavKit</span></span>
-          </div>
-          <h2 class="screen-heading">Access Student Matrix</h2>
-          <p class="screen-subtext">Sign in to your university spatial workspace</p>
-        </div>
-
-        <!-- Quick Demo Autofill Notice -->
-        <div class="demo-quick-banner">
-          <div class="demo-quick-text">
-            <strong>Need instant access?</strong>
-            <span>Click below to load sample student credentials.</span>
-          </div>
-          <button type="button" class="btn btn-accent-outline btn-xs" id="btn-quick-demo-fill">
-            ⚡ Fill Demo Login
-          </button>
-        </div>
-
-        <!-- Login Form Card -->
-        <div class="glass-card login-card">
-          <form id="login-form" novalidate>
-            <!-- Account Type Selector -->
-            <div class="segmented-control" role="tablist">
-              <button type="button" class="seg-btn active" data-role="student" role="tab" aria-selected="true">Student</button>
-              <button type="button" class="seg-btn" data-role="faculty" role="tab" aria-selected="false">Faculty / Staff</button>
-            </div>
-
-            <!-- Registration Number Input -->
-            <div class="form-group">
-              <label for="reg-number" class="form-label">
-                <span>Student Registration Number</span>
-                <span class="label-hint">8 Digits</span>
-              </label>
-              <div class="input-wrapper">
-                <span class="input-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="8" x2="17" y2="8"></line><line x1="7" y1="12" x2="13" y2="12"></line><line x1="7" y1="16" x2="9" y2="16"></line></svg>
-                </span>
-                <input type="text" id="reg-number" class="form-input" placeholder="e.g. 12214589" maxlength="12" autocomplete="username" required>
-              </div>
-              <span class="field-error" id="reg-error"></span>
-            </div>
-
-            <!-- Password Input -->
-            <div class="form-group">
-              <label for="password" class="form-label">
-                <span>UMS Security Password</span>
-                <a href="#demo-recovery" class="label-link" id="forgot-password-link">Forgot?</a>
-              </label>
-              <div class="input-wrapper">
-                <span class="input-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                </span>
-                <input type="password" id="password" class="form-input" placeholder="Enter password (demo: pass123)" autocomplete="current-password" required>
-                <button type="button" class="password-toggle-btn" id="toggle-password-visibility" aria-label="Toggle password visibility">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="eye-icon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                </button>
-              </div>
-              <span class="field-error" id="pass-error"></span>
-            </div>
-
-            <!-- Form Utilities -->
-            <div class="form-options">
-              <label class="checkbox-wrapper">
-                <input type="checkbox" id="remember-me" checked>
-                <span class="custom-checkbox"></span>
-                <span class="checkbox-label">Keep encrypted session</span>
-              </label>
-              <span class="biometric-badge" title="Simulated Biometric Ready">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 0-10 10c0 4.4 3 8 7 9.5M12 2a10 10 0 0 1 10 10c0 4.4-3 8-7 9.5M12 6a6 6 0 0 0-6 6c0 2.5 1.5 4.7 3.7 5.6M12 6a6 6 0 0 1 6 6c0 2.5-1.5 4.7-3.7 5.6M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
-                Bio-ID
-              </span>
-            </div>
-
-            <!-- Submit Button -->
-            <button type="submit" class="btn btn-primary btn-block btn-lg" id="login-submit-btn">
-              <span class="btn-text">Authenticate &amp; Enter</span>
-              <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              <span class="btn-spinner hidden" aria-hidden="true"></span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Security Disclaimer -->
-        <div class="login-footer">
-          <div class="compliance-tag">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span>Simulated Prototype • No actual student data is collected</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================== -->
-    <!-- SCREEN 3: DASHBOARD & MAIN APP INTERFACE       -->
+    <!-- MAIN APP INTERFACE (OPEN ACCESS, NO USER LOGIN) -->
     <!-- ============================================== -->
     <main class="screen active" id="dashboard-screen" style="display:flex;" aria-label="Main Campus Application">
       
       <!-- Top Cyber Status Bar -->
       <header class="app-topbar">
         <div class="topbar-user">
-          <div class="user-avatar-badge" id="topbar-profile-trigger" role="button" tabindex="0" title="View Profile Card">
-            <img src="assets/images/student-avatar.svg" alt="Student Profile Avatar" class="topbar-avatar">
+          <div class="user-avatar-badge" id="topbar-profile-trigger" role="button" tabindex="0" title="LPU NavKit Open Portal">
+            <img src="assets/icons/logo.svg" alt="LPU NavKit Logo" class="topbar-avatar">
             <span class="user-status-dot online"></span>
           </div>
           <div class="user-meta">
-            <span class="user-greeting" id="greeting-text">Good Morning,</span>
-            <span class="user-name" id="display-user-name">Aarav Sharma</span>
+            <span class="user-greeting" id="greeting-text">Open Campus Guide</span>
+            <span class="user-name" id="display-user-name">LPU NavKit</span>
           </div>
         </div>
 
         <div class="topbar-actions">
           <!-- First 15 Days Onboarding Quick Pill -->
-          <button type="button" class="topbar-onb-btn" id="btn-topbar-onboarding" title="First 15 Days Student Onboarding">
+          <button type="button" class="topbar-onb-btn" id="btn-topbar-onboarding" title="Campus Onboarding & Guide">
             <span class="pulse-beacon violet"></span>
             <span class="topbar-onb-text" id="topbar-onb-text">Day 1 • 0%</span>
           </button>
@@ -219,15 +57,14 @@
           </div>
 
           <!-- Notification Trigger -->
-          <button type="button" class="icon-btn" id="btn-notifications" aria-label="Open notifications" title="Notifications">
+          <button type="button" class="icon-btn" id="btn-notifications" aria-label="Open notifications" title="Campus Broadcasts & Alerts">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
             <span class="notification-badge" id="notif-count">3</span>
           </button>
 
-          <!-- Top-Right Profile Avatar Button (FEATURE 8) -->
-          <button type="button" class="topbar-profile-quick-btn" id="btn-topbar-profile-quick" aria-label="Open Student Profile & Settings" title="Student Profile & Settings">
-            <img src="assets/images/student-avatar.svg" alt="Profile" class="topbar-quick-avatar" id="topbar-quick-avatar-img">
-            <span class="topbar-avatar-online-dot"></span>
+          <!-- Top-Right App Settings Button -->
+          <button type="button" class="icon-btn" id="btn-topbar-profile-quick" aria-label="Open App Settings & Admin Access" title="App Settings & Admin Login">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
           </button>
         </div>
       </header>
@@ -279,16 +116,16 @@
             </div>
           </div>
 
-          <!-- Sidebar Student Mini Card -->
-          <div class="sidebar-student-card" id="sidebar-student-card" role="button" tabindex="0" title="Open Student Profile">
+          <!-- Sidebar Open Portal Card -->
+          <div class="sidebar-student-card" id="sidebar-student-card" role="button" tabindex="0" title="Open App Settings">
             <div class="sidebar-avatar-wrap">
-              <img src="assets/images/student-avatar.svg" alt="Student Profile Avatar" class="sidebar-avatar" id="sidebar-user-avatar">
+              <img src="assets/icons/logo.svg" alt="LPU NavKit Icon" class="sidebar-avatar" id="sidebar-user-avatar">
               <span class="sidebar-online-dot"></span>
             </div>
             <div class="sidebar-student-meta">
-              <span class="sidebar-student-name" id="sidebar-user-name">Aarav Sharma</span>
-              <span class="sidebar-student-reg" id="sidebar-user-reg">Reg: 12214589</span>
-              <span class="sidebar-student-program" id="sidebar-user-program">B.Tech CSE (AI &amp; ML)</span>
+              <span class="sidebar-student-name" id="sidebar-user-name">Public Campus Access</span>
+              <span class="sidebar-student-reg" id="sidebar-user-reg">No Login Required</span>
+              <span class="sidebar-student-program" id="sidebar-user-program">Phagwara Main Campus</span>
             </div>
           </div>
 
@@ -332,9 +169,9 @@
 
               <button type="button" class="sidebar-nav-btn" data-tab="tab-profile">
                 <span class="sidebar-btn-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
                 </span>
-                <span class="sidebar-btn-label">Smart ID Profile</span>
+                <span class="sidebar-btn-label">App Settings</span>
                 <span class="sidebar-active-indicator"></span>
               </button>
             </nav>
@@ -402,12 +239,8 @@
           <!-- Sidebar Footer -->
           <div class="sidebar-footer">
             <div class="sidebar-disclaimer">
-              <span>⚠️ Simulated Demo Matrix</span>
+              <span>🌐 Open Campus Access • Admin Login for Edits</span>
             </div>
-            <button type="button" class="sidebar-logout-btn" id="btn-sidebar-logout" title="Sign out of student account">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-              <span>Logout</span>
-            </button>
           </div>
         </aside>
 
@@ -424,8 +257,8 @@
             <div class="home-welcome-card glass-card">
               <div class="welcome-card-glow"></div>
               <div class="welcome-user-row">
-                <div class="welcome-avatar-wrap" id="home-welcome-avatar-wrap" role="button" tabindex="0" title="Open Profile">
-                  <img src="assets/images/student-avatar.svg" alt="Student Profile Avatar" class="welcome-avatar-img" id="home-welcome-avatar-img">
+                <div class="welcome-avatar-wrap" id="home-welcome-avatar-wrap" role="button" tabindex="0" title="Open App Settings">
+                  <img src="assets/icons/logo.svg" alt="LPU NavKit Emblem" class="welcome-avatar-img" id="home-welcome-avatar-img">
                   <span class="welcome-online-dot"></span>
                 </div>
                 <div class="welcome-text-wrap">
@@ -433,32 +266,32 @@
                     <span class="pulse-beacon cyan"></span>
                     <span id="home-welcome-time-greeting">Good Morning</span>
                     <span class="welcome-dot-sep">•</span>
-                    <span class="welcome-status-tag">Campus Node Active</span>
+                    <span class="welcome-status-tag">Open Campus Access</span>
                   </div>
-                  <h2 class="welcome-name-heading">Welcome back, <span class="gradient-text" id="home-welcome-name">Aarav Sharma</span></h2>
-                  <p class="welcome-program-meta" id="home-welcome-program">B.Tech (CSE - AI &amp; ML) • Semester 3 • Hosteller (BH-4)</p>
+                  <h2 class="welcome-name-heading">Welcome to <span class="gradient-text" id="home-welcome-name">LPU NavKit</span></h2>
+                  <p class="welcome-program-meta" id="home-welcome-program">Campus Map, Building Finder &amp; Explorer • No Login Required</p>
                 </div>
               </div>
               <div class="welcome-quick-metrics">
-                <div class="welcome-metric-pill" id="btn-welcome-onb-stat" role="button" tabindex="0" title="View 15-Day Onboarding">
+                <div class="welcome-metric-pill" id="btn-welcome-onb-stat" role="button" tabindex="0" title="View Campus Guide & Onboarding">
                   <span class="metric-icon">🚀</span>
                   <div class="metric-info">
-                    <span class="metric-label">Onboarding</span>
-                    <span class="metric-value" id="welcome-onb-stat-text">Day 1 • In Progress</span>
+                    <span class="metric-label">Campus Guide</span>
+                    <span class="metric-value" id="welcome-onb-stat-text">Day 1 • Checklists</span>
                   </div>
                 </div>
-                <div class="welcome-metric-pill" id="btn-welcome-schedule-stat" role="button" tabindex="0" title="View Next Class">
-                  <span class="metric-icon">⏰</span>
+                <div class="welcome-metric-pill" id="btn-welcome-schedule-stat" role="button" tabindex="0" title="Open Timetable Reference">
+                  <span class="metric-icon">🗓️</span>
                   <div class="metric-info">
-                    <span class="metric-label">Next Class</span>
-                    <span class="metric-value">11:30 AM • 34-402</span>
+                    <span class="metric-label">Campus Directory</span>
+                    <span class="metric-value">62+ Blocks &amp; Rooms</span>
                   </div>
                 </div>
-                <div class="welcome-metric-pill" id="btn-welcome-notifs-stat" role="button" tabindex="0" title="View Notifications">
+                <div class="welcome-metric-pill" id="btn-welcome-notifs-stat" role="button" tabindex="0" title="View Campus Broadcasts">
                   <span class="metric-icon">🔔</span>
                   <div class="metric-info">
-                    <span class="metric-label">Transmissions</span>
-                    <span class="metric-value" id="welcome-notif-stat-text">3 Unread</span>
+                    <span class="metric-label">Broadcasts</span>
+                    <span class="metric-value" id="welcome-notif-stat-text">3 Active</span>
                   </div>
                 </div>
               </div>
@@ -1088,7 +921,7 @@
           <!-- FEATURE 1 & 7: Hero Onboarding Dashboard -->
           <div class="onb-hero-card">
             <div class="onb-hero-header">
-              <h3 class="onb-welcome-title">Welcome to LPU, <span class="gradient-text" id="onb-user-name">Aarav</span>! 🚀</h3>
+              <h3 class="onb-welcome-title">Welcome to <span class="gradient-text" id="onb-user-name">LPU Campus</span>! 🚀</h3>
               <p class="onb-welcome-sub" id="onb-welcome-subtitle">Here is your spatial gameplan to conquer your first 15 days on campus.</p>
             </div>
 
@@ -2086,12 +1919,12 @@
           <div class="schedule-hero">
             <div class="schedule-header-flex">
               <div>
-                <h2 class="pane-title">Today's Academic Flow</h2>
-                <p class="pane-subtitle" id="schedule-date-display">Thursday, Nov 19 • B.Tech CSE (Year 3)</p>
+                <h2 class="pane-title">Campus Slot Reference</h2>
+                <p class="pane-subtitle" id="schedule-date-display">Sample Weekly Classroom Slot Overview</p>
               </div>
-              <div class="attendance-summary-badge" title="Simulated Overall Attendance">
-                <span class="att-label">Attendance</span>
-                <span class="att-value">88.5%</span>
+              <div class="attendance-summary-badge" title="Public Campus Schedule Reference">
+                <span class="att-label">Access</span>
+                <span class="att-value">Public</span>
               </div>
             </div>
 
@@ -2112,9 +1945,9 @@
         </section>
 
         <!-- ============================================== -->
-        <!-- TAB: STUDENT PROFILE & SETTINGS MODULE          -->
+        <!-- TAB: APP SETTINGS, PREFERENCES & ADMIN ACCESS   -->
         <!-- ============================================== -->
-        <section class="tab-pane" id="tab-profile" role="tabpanel" aria-label="Student Profile and Settings">
+        <section class="tab-pane" id="tab-profile" role="tabpanel" aria-label="App Settings and Preferences">
           
           <!-- Sticky Navigation Sub-Bar -->
           <div class="prof-nav-bar">
@@ -2123,97 +1956,36 @@
               <span>Back</span>
             </button>
             <div class="prof-nav-title-box">
-              <span class="prof-nav-sub">Identity Matrix &amp; Preferences</span>
-              <h2 class="prof-nav-title">Student <span class="gradient-text">Profile</span></h2>
-            </div>
-            <div class="prof-nav-actions">
-              <button type="button" class="btn-xs btn-accent-outline" id="btn-header-edit-profile" title="Edit Profile Details">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                <span>Edit</span>
-              </button>
-              <button type="button" class="btn-xs btn-danger-outline" id="btn-header-logout" title="Disconnect Session">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-                <span>Logout</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Prototype Demonstration Disclaimer Alert -->
-          <div class="prof-prototype-alert" role="alert">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-            <div>
-              <strong>Demonstration Prototype:</strong> Student identification details, registration status, and academic data are editable sample mockups for prototype illustration. They are not official university credentials.
+              <span class="prof-nav-sub">Public Campus Portal</span>
+              <h2 class="prof-nav-title">App <span class="gradient-text">Settings</span></h2>
             </div>
           </div>
 
           <div class="profile-container">
 
-            <!-- FEATURE 1: Profile Overview & Digital Holographic ID Card -->
-            <div class="cyber-id-card" id="profile-id-card">
-              <div class="id-card-glow"></div>
-              <div class="id-card-header">
-                <div class="id-university">
-                  <span class="id-uni-name">LOVELY PROFESSIONAL UNIVERSITY</span>
-                  <span class="id-uni-sub">Spatial Student Access Matrix</span>
-                </div>
-                <div class="id-chip-icon">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="3"></rect><line x1="9" y1="9" x2="9" y2="9.01"></line><line x1="15" y1="9" x2="15" y2="9.01"></line><line x1="9" y1="15" x2="9" y2="15.01"></line><line x1="15" y1="15" x2="15" y2="15.01"></line><path d="M4 10h3M4 14h3M17 10h3M17 14h3M10 4v3M14 4v3M10 17v3M14 17v3"></path></svg>
-                </div>
-              </div>
-
-              <div class="id-card-body">
-                <div class="id-avatar-wrap">
-                  <img src="assets/images/student-avatar.svg" alt="Student Avatar" class="id-avatar-img" id="profile-card-avatar">
-                  <span class="id-online-badge">ONLINE</span>
-                </div>
-                <div class="id-student-info">
-                  <h3 class="id-name" id="profile-card-name">Aarav Sharma</h3>
-                  <div class="id-field"><span class="lbl">REG NO:</span> <span class="val" id="profile-card-reg">12214589</span></div>
-                  <div class="id-field"><span class="lbl">PROGRAM:</span> <span class="val" id="profile-card-program">B.Tech (CSE - AI &amp; ML)</span></div>
-                  <div class="id-field"><span class="lbl">SCHOOL:</span> <span class="val" id="profile-card-school">School of Computer Science &amp; Engg</span></div>
-                  <div class="id-field"><span class="lbl">SEMESTER:</span> <span class="val" id="profile-card-semester">Semester 3 (Fall 2024)</span></div>
-                  <div class="id-field"><span class="lbl">RESIDENCE:</span> <span class="val text-cyan" id="profile-card-residence">Hosteller: BH-4 Room 412</span></div>
-                </div>
-              </div>
-
-              <div class="id-card-footer">
-                <div class="id-barcode-mock">
-                  <img src="assets/icons/qr-code.svg" alt="Digital Verification QR" class="id-qr-img">
-                </div>
-                <div class="id-security-meta">
-                  <span class="validity-text" id="profile-card-validity">VALID: THRU 2028</span>
-                  <span class="status-verified">⚡ SECURE DIGITAL NFC PASS</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Profile Completion Telemetry (FEATURE 1) -->
+            <!-- Open Access Portal Overview Card -->
             <div class="glass-card prof-completion-card" id="profile-completion-card">
               <div class="prof-comp-header">
                 <div class="prof-comp-title-wrap">
-                  <span class="prof-comp-sub">Profile Maturity</span>
-                  <h4 class="prof-comp-title">Credential Verification</h4>
+                  <span class="prof-comp-sub">Access Mode</span>
+                  <h4 class="prof-comp-title">Open Campus Navigation • No Login</h4>
                 </div>
-                <span class="prof-comp-pct" id="profile-completion-pct">100%</span>
-              </div>
-              <div class="prof-comp-bar">
-                <div class="prof-comp-fill" id="profile-completion-fill" style="width: 100%;"></div>
+                <span class="prof-comp-pct">PUBLIC</span>
               </div>
               <div class="prof-comp-footer">
-                <span id="profile-completion-text">9 of 9 profile credentials verified</span>
-                <button type="button" class="btn-xs btn-glass" id="btn-trigger-edit-from-completion">Edit Info</button>
+                <span>Browse maps, building finder, help desks, and guides with zero account sign-in or personal data.</span>
               </div>
             </div>
 
-            <!-- FEATURE 5: Profile Statistics Grid -->
+            <!-- Application Telemetry Grid -->
             <div class="prof-stats-section">
-              <span class="prof-section-heading">APPLICATION TELEMETRY &amp; ACTIVITY</span>
+              <span class="prof-section-heading">CAMPUS PORTAL OVERVIEW</span>
               <div class="prof-stats-grid">
                 <div class="prof-stat-box">
                   <span class="prof-stat-icon">📋</span>
                   <div class="prof-stat-info">
                     <span class="prof-stat-val" id="prof-stat-onboarding">0% (0/35)</span>
-                    <span class="prof-stat-lbl">Onboarding Tasks</span>
+                    <span class="prof-stat-lbl">Campus Guide</span>
                   </div>
                 </div>
 
@@ -2221,7 +1993,7 @@
                   <span class="prof-stat-icon">🔍</span>
                   <div class="prof-stat-info">
                     <span class="prof-stat-val" id="prof-stat-searches">5 Rooms</span>
-                    <span class="prof-stat-lbl">Classroom Searches</span>
+                    <span class="prof-stat-lbl">Recent Lookups</span>
                   </div>
                 </div>
 
@@ -2236,158 +2008,19 @@
                 <div class="prof-stat-box">
                   <span class="prof-stat-icon">📍</span>
                   <div class="prof-stat-info">
-                    <span class="prof-stat-val" id="prof-stat-waypoints">4 Hubs</span>
-                    <span class="prof-stat-lbl">Saved Waypoints</span>
+                    <span class="prof-stat-val" id="prof-stat-waypoints">62+ Blocks</span>
+                    <span class="prof-stat-lbl">Indexed Campus Map</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- FEATURE 2: Edit Profile Section -->
-            <div class="glass-card prof-edit-card" id="profile-edit-card">
-              <div class="prof-card-header">
-                <div class="prof-card-title-wrap">
-                  <span class="pulse-beacon cyan"></span>
-                  <h4 class="prof-card-title">Edit Student Credentials</h4>
-                </div>
-                <button type="button" class="btn-xs btn-glass" id="btn-toggle-edit-mode">Edit Profile</button>
-              </div>
-
-              <!-- Form (Hidden by default, toggled on edit) -->
-              <form id="profile-edit-form" class="prof-edit-form hidden">
-                
-                <!-- Avatar Selector -->
-                <div class="prof-form-group">
-                  <label class="prof-form-label">Select Cyber Avatar Preset</label>
-                  <div class="prof-avatar-picker" id="prof-avatar-picker">
-                    <button type="button" class="prof-avatar-opt active" data-avatar="assets/images/student-avatar.svg" title="Aarav (Cyber Cyan)">
-                      <img src="assets/images/student-avatar.svg" alt="Aarav Avatar">
-                    </button>
-                    <button type="button" class="prof-avatar-opt" data-avatar="assets/images/avatar-priya.svg" title="Priya (Cyber Violet)">
-                      <img src="assets/images/avatar-priya.svg" alt="Priya Avatar">
-                    </button>
-                    <button type="button" class="prof-avatar-opt" data-avatar="assets/images/avatar-rohan.svg" title="Rohan (Neon Emerald)">
-                      <img src="assets/images/avatar-rohan.svg" alt="Rohan Avatar">
-                    </button>
-                    <button type="button" class="prof-avatar-opt" data-avatar="assets/images/avatar-sneha.svg" title="Sneha (Cyber Rose)">
-                      <img src="assets/images/avatar-sneha.svg" alt="Sneha Avatar">
-                    </button>
-                    <button type="button" class="prof-avatar-opt" data-avatar="assets/images/avatar-neo.svg" title="Neo (Solar Gold)">
-                      <img src="assets/images/avatar-neo.svg" alt="Neo Avatar">
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Full Name -->
-                <div class="prof-form-group">
-                  <label for="input-prof-name" class="prof-form-label">Full Name</label>
-                  <input type="text" id="input-prof-name" class="prof-form-input" required placeholder="Student Full Name">
-                </div>
-
-                <!-- Registration Number (Read-only Demo) -->
-                <div class="prof-form-group">
-                  <div class="prof-form-label-row">
-                    <label for="input-prof-reg" class="prof-form-label">Registration Number</label>
-                    <span class="prof-badge-readonly">🔒 Registrar Locked (Demo)</span>
-                  </div>
-                  <input type="text" id="input-prof-reg" class="prof-form-input readonly" readonly value="12214589">
-                </div>
-
-                <!-- Programme / Course -->
-                <div class="prof-form-group">
-                  <label for="input-prof-program" class="prof-form-label">Programme / Degree</label>
-                  <input type="text" id="input-prof-program" class="prof-form-input" required placeholder="e.g. B.Tech (CSE - AI &amp; ML)">
-                </div>
-
-                <!-- School / Department -->
-                <div class="prof-form-group">
-                  <label for="input-prof-school" class="prof-form-label">School / Department</label>
-                  <input type="text" id="input-prof-school" class="prof-form-input" required placeholder="e.g. School of Computer Science &amp; Engineering">
-                </div>
-
-                <!-- Semester Dropdown -->
-                <div class="prof-form-group">
-                  <label for="input-prof-semester" class="prof-form-label">Current Academic Semester</label>
-                  <select id="input-prof-semester" class="prof-form-select">
-                    <option value="Semester 1 (Freshman)">Semester 1 (Freshman)</option>
-                    <option value="Semester 2 (Freshman)">Semester 2 (Freshman)</option>
-                    <option value="Semester 3 (Fall 2024)">Semester 3 (Fall 2024)</option>
-                    <option value="Semester 4 (Spring 2025)">Semester 4 (Spring 2025)</option>
-                    <option value="Semester 5 (Junior)">Semester 5 (Junior)</option>
-                    <option value="Semester 6 (Junior)">Semester 6 (Junior)</option>
-                    <option value="Semester 7 (Senior)">Semester 7 (Senior)</option>
-                    <option value="Semester 8 (Graduating)">Semester 8 (Graduating)</option>
-                  </select>
-                </div>
-
-                <!-- Residence Type -->
-                <div class="prof-form-group">
-                  <label class="prof-form-label">Residential Status</label>
-                  <div class="prof-radio-group">
-                    <label class="prof-radio-label">
-                      <input type="radio" name="residence-type" id="residence-hosteller" value="hosteller" checked>
-                      <span>🛏️ On-Campus Hosteller</span>
-                    </label>
-                    <label class="prof-radio-label">
-                      <input type="radio" name="residence-type" id="residence-day-scholar" value="day-scholar">
-                      <span>🚌 Daily Day-Scholar</span>
-                    </label>
-                  </div>
-                </div>
-
-                <!-- Conditional Hosteller Details -->
-                <div class="prof-form-row" id="prof-hostel-fields">
-                  <div class="prof-form-group flex-1">
-                    <label for="input-prof-hostel-block" class="prof-form-label">Hostel Block</label>
-                    <input type="text" id="input-prof-hostel-block" class="prof-form-input" placeholder="e.g. BH-4 (Boys Hostel 4)">
-                  </div>
-                  <div class="prof-form-group flex-1">
-                    <label for="input-prof-hostel-room" class="prof-form-label">Room Number</label>
-                    <input type="text" id="input-prof-hostel-room" class="prof-form-input" placeholder="e.g. Room 412">
-                  </div>
-                </div>
-
-                <!-- Conditional Day Scholar Details -->
-                <div class="prof-form-group hidden" id="prof-day-scholar-fields">
-                  <label for="input-prof-bus-route" class="prof-form-label">Daily Commuter Route</label>
-                  <input type="text" id="input-prof-bus-route" class="prof-form-input" placeholder="e.g. Route S-1 (Phagwara Express)">
-                </div>
-
-                <!-- Email Address -->
-                <div class="prof-form-group">
-                  <label for="input-prof-email" class="prof-form-label">Student Email Address</label>
-                  <input type="email" id="input-prof-email" class="prof-form-input" required placeholder="e.g. student@lpu.in">
-                </div>
-
-                <!-- Phone Number -->
-                <div class="prof-form-group">
-                  <label for="input-prof-phone" class="prof-form-label">Contact Phone Number</label>
-                  <input type="tel" id="input-prof-phone" class="prof-form-input" required placeholder="e.g. +91 98765 43210">
-                </div>
-
-                <!-- Emergency Contact -->
-                <div class="prof-form-group">
-                  <label for="input-prof-emergency" class="prof-form-label">Emergency Contact (Parent / Guardian)</label>
-                  <input type="text" id="input-prof-emergency" class="prof-form-input" placeholder="e.g. +91 91234 56789 (Parent)">
-                </div>
-
-                <!-- Save & Cancel Buttons -->
-                <div class="prof-form-actions">
-                  <button type="button" class="btn btn-glass" id="btn-cancel-edit-profile">Cancel</button>
-                  <button type="submit" class="btn btn-primary" id="btn-save-profile">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span>Save Credentials</span>
-                  </button>
-                </div>
-              </form>
-            </div>
-
-            <!-- FEATURE 3: Personal Preferences -->
+            <!-- UI & Display Preferences -->
             <div class="glass-card prof-pref-card" id="profile-preferences-card">
               <div class="prof-card-header">
                 <div class="prof-card-title-wrap">
                   <span class="pulse-beacon violet"></span>
-                  <h4 class="prof-card-title">Personal Preferences &amp; UI</h4>
+                  <h4 class="prof-card-title">Display &amp; Navigation Preferences</h4>
                 </div>
               </div>
 
@@ -2459,10 +2092,10 @@
 
               <!-- Notification Preferences -->
               <div class="pref-group-box">
-                <label class="pref-group-label">Notification Channels &amp; Reminders</label>
+                <label class="pref-group-label">Campus Broadcast Channels</label>
                 
                 <div class="pref-switch-row">
-                  <span>Classroom Schedule Reminders (15 mins prior)</span>
+                  <span>Timetable Slot Reminders</span>
                   <label class="toggle-switch">
                     <input type="checkbox" id="pref-notif-schedule" checked>
                     <span class="toggle-slider"></span>
@@ -2478,7 +2111,7 @@
                 </div>
 
                 <div class="pref-switch-row">
-                  <span>15-Day Onboarding Task Reminders</span>
+                  <span>15-Day Campus Guide Reminders</span>
                   <label class="toggle-switch">
                     <input type="checkbox" id="pref-notif-onboarding" checked>
                     <span class="toggle-slider"></span>
@@ -2499,17 +2132,9 @@
                 <label class="pref-group-label">Home Dashboard Widgets</label>
                 
                 <div class="pref-switch-row">
-                  <span>Show 15-Day Onboarding Checklist Widget</span>
+                  <span>Show Campus Guide Widget</span>
                   <label class="toggle-switch">
                     <input type="checkbox" id="pref-widget-onboarding" checked>
-                    <span class="toggle-slider"></span>
-                  </label>
-                </div>
-
-                <div class="pref-switch-row">
-                  <span>Show Active Class Telemetry Card</span>
-                  <label class="toggle-switch">
-                    <input type="checkbox" id="pref-widget-class" checked>
                     <span class="toggle-slider"></span>
                   </label>
                 </div>
@@ -2534,51 +2159,33 @@
               </div>
             </div>
 
-            <!-- FEATURE 4: Account Settings & Security (Demo Only) -->
+            <!-- Admin Map Editor Access & Legal -->
             <div class="glass-card prof-account-card" id="profile-account-card">
               <div class="prof-card-header">
                 <div class="prof-card-title-wrap">
-                  <span class="pulse-beacon red"></span>
-                  <h4 class="prof-card-title">Account Security &amp; Legal</h4>
+                  <span class="pulse-beacon cyan"></span>
+                  <h4 class="prof-card-title">Administrator Map Controls &amp; Info</h4>
                 </div>
               </div>
 
-              <!-- Demo Password Change Form -->
-              <div class="prof-demo-pass-box">
-                <span class="pref-group-label">Change Password (Demo Interface)</span>
-                
-                <div class="prof-demo-notice">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                  <span><strong>Demo Only:</strong> Account passwords are not saved or sent to any server. Real LPU credentials must be updated via the official UMS Portal.</span>
-                </div>
-
-                <form id="prof-demo-pass-form">
-                  <div class="prof-form-group">
-                    <label for="input-curr-pass" class="prof-form-label">Current Password</label>
-                    <input type="password" id="input-curr-pass" class="prof-form-input" placeholder="••••••••">
-                  </div>
-                  <div class="prof-form-group">
-                    <label for="input-new-pass" class="prof-form-label">New Password</label>
-                    <input type="password" id="input-new-pass" class="prof-form-input" placeholder="Enter new strong password">
-                  </div>
-                  <div class="prof-form-group">
-                    <label for="input-confirm-pass" class="prof-form-label">Confirm New Password</label>
-                    <input type="password" id="input-confirm-pass" class="prof-form-input" placeholder="Repeat new password">
-                  </div>
-                  <button type="submit" class="btn btn-secondary btn-sm" id="btn-demo-change-pass">
-                    <span>Validate &amp; Simulate Update</span>
-                  </button>
-                </form>
-              </div>
-
-              <!-- Privacy & Legal Links -->
               <div class="prof-legal-links">
+                <div class="glass-card option-card" id="btn-settings-admin-editor" role="button" tabindex="0">
+                  <div class="opt-left">
+                    <div class="opt-icon cyan">🛡️</div>
+                    <div class="opt-text">
+                      <span class="opt-name">Admin Login (Campus Map Editor)</span>
+                      <span class="opt-sub">Authorized admins only: add buildings, gates &amp; update map locations</span>
+                    </div>
+                  </div>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+
                 <div class="glass-card option-card" id="btn-open-terms-modal" role="button" tabindex="0">
                   <div class="opt-left">
                     <div class="opt-icon blue">📜</div>
                     <div class="opt-text">
                       <span class="opt-name">Terms &amp; Conditions</span>
-                      <span class="opt-sub">Prototype usage, data privacy &amp; disclaimers</span>
+                      <span class="opt-sub">Public campus tool usage &amp; privacy notice</span>
                     </div>
                   </div>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -2589,7 +2196,7 @@
                     <div class="opt-icon cyan">ℹ️</div>
                     <div class="opt-text">
                       <span class="opt-name">About LPU NavKit</span>
-                      <span class="opt-sub">Spatial tech • Vanilla JS • Build v2.4.0</span>
+                      <span class="opt-sub">Open Campus Navigation • Vanilla JS • v2.4.0</span>
                     </div>
                   </div>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -2598,15 +2205,7 @@
 
               <!-- Version Tag -->
               <div class="prof-version-tag">
-                <span>LPU NavKit v2.4.0 (Student Edition • Build 2024.11)</span>
-              </div>
-
-              <!-- FEATURE 6: Logout Button -->
-              <div class="prof-logout-wrap">
-                <button type="button" class="btn btn-danger-outline btn-block" id="btn-open-logout-modal">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-                  <span>Disconnect &amp; Logout</span>
-                </button>
+                <span>LPU NavKit v2.4.0 (Public Access Edition)</span>
               </div>
             </div>
 
@@ -3073,11 +2672,11 @@
           <span class="nav-active-pip"></span>
         </button>
 
-        <button type="button" class="nav-tab-btn" data-tab="tab-profile" aria-label="Student ID Profile">
+        <button type="button" class="nav-tab-btn" data-tab="tab-profile" aria-label="App Settings & Preferences">
           <span class="nav-tab-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
           </span>
-          <span class="nav-tab-label">Profile</span>
+          <span class="nav-tab-label">Settings</span>
           <span class="nav-active-pip"></span>
         </button>
 
@@ -3609,32 +3208,6 @@
   </div>
 
   <!-- ============================================== -->
-  <!-- MODAL 10: LOGOUT CONFIRMATION DIALOG (FEATURE 6) -->
-  <!-- ============================================== -->
-  <div class="modal-backdrop hidden" id="modal-logout-confirm" role="dialog" aria-modal="true" aria-labelledby="modal-logout-title">
-    <div class="modal-glass-container sos-modal">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <span class="modal-badge danger">SESSION TERMINATION</span>
-          <h3 class="modal-title" id="modal-logout-title">Disconnect Session?</h3>
-        </div>
-        <button type="button" class="modal-close-btn" data-close-modal="modal-logout-confirm" aria-label="Close modal">✕</button>
-      </div>
-
-      <div class="modal-body">
-        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 12px;">
-          Are you sure you want to disconnect from your active student session? Your local settings, customized preferences, and onboarding progress will remain safely saved in this browser.
-        </p>
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" class="btn btn-glass" data-close-modal="modal-logout-confirm">Cancel</button>
-        <button type="button" class="btn btn-danger" id="btn-confirm-logout">Yes, Disconnect</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============================================== -->
   <!-- MODAL 11: ABOUT LPU NAVKIT (FEATURE 4)         -->
   <!-- ============================================== -->
   <div class="modal-backdrop hidden" id="modal-about-navkit" role="dialog" aria-modal="true" aria-labelledby="modal-about-title">
@@ -3988,6 +3561,18 @@
             </div>
             <span class="nav-tile-arrow">→</span>
           </button>
+
+          <!-- 7. Admin Map Editor (Protected Admin Login) -->
+          <button type="button" class="more-nav-tile" data-nav-target="admin-editor" id="btn-more-admin-editor">
+            <div class="nav-tile-icon-wrap cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div class="nav-tile-content">
+              <span class="nav-tile-title">Admin Map Editor</span>
+              <span class="nav-tile-desc">Admin Login to Add Buildings, Entries &amp; Edit Map</span>
+            </div>
+            <span class="nav-tile-arrow">→</span>
+          </button>
         </div>
       </div>
 
@@ -4187,14 +3772,11 @@
           <div id="admin-login-error" style="display:none; padding:8px 12px; background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.4); border-radius:8px; color:#f87171; font-size:0.75rem; margin-bottom:12px;"></div>
           <div class="admin-form-group">
             <label class="admin-form-label" for="admin-auth-username">Administrator Username</label>
-            <input type="text" id="admin-auth-username" class="admin-form-input" placeholder="admin" value="admin" required autocomplete="username">
+            <input type="text" id="admin-auth-username" class="admin-form-input" placeholder="Enter admin username" required autocomplete="username">
           </div>
           <div class="admin-form-group">
             <label class="admin-form-label" for="admin-auth-password">Administrator Password</label>
-            <input type="password" id="admin-auth-password" class="admin-form-input" placeholder="Password" value="lpuadmin2026!" required autocomplete="current-password">
-          </div>
-          <div style="font-size:0.7rem; color:#64748b; margin-top:8px;">
-            💡 Default administrator credentials: <code>admin</code> / <code>lpuadmin2026!</code>
+            <input type="password" id="admin-auth-password" class="admin-form-input" placeholder="Enter admin password" required autocomplete="current-password">
           </div>
         </div>
         <div class="admin-modal-footer">

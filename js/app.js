@@ -466,21 +466,10 @@
     currentTab: 'tab-campus-navigator',
     previousTab: 'tab-campus-navigator',
     currentUser: {
-      regNumber: '12214589',
-      name: 'Aarav Sharma',
-      role: 'student',
-      program: 'B.Tech (CSE - AI & ML)',
-      school: 'School of Computer Science & Engg.',
-      semester: 'Semester 3',
-      residence: 'hosteller',
-      hostelDetail: 'Boys Hostel BH-4, Room 312',
-      commuterRoute: 'Jalandhar City Route #4',
-      email: 'aarav.12214589@lpu.in',
-      phone: '+91 98765 43210',
-      emergencyContact: '+91 98765 00000 (Father)',
-      avatar: 'assets/images/student-avatar.svg',
-      campus: 'Phagwara Main Campus',
-      verified: true
+      name: 'LPU Campus',
+      role: 'visitor',
+      avatar: 'assets/icons/logo.svg',
+      campus: 'Phagwara Main Campus'
     },
     preferences: {
       accent: 'cyan',
@@ -998,19 +987,13 @@
   // 5. SCREEN SWITCHER & NAVIGATION
   // =========================================================================
   function switchScreen(screenId) {
-    const screens = [DOM.splashScreen, DOM.loginScreen, DOM.dashboardScreen];
-    screens.forEach(screen => {
-      if (!screen) return;
-      if (screen.id === screenId) {
-        screen.classList.add('active');
-        screen.style.display = 'flex';
-      } else {
-        screen.classList.remove('active');
-        screen.style.display = 'none';
-      }
-    });
-    state.currentScreen = screenId;
-    if (screenId === 'dashboard-screen' && typeof OnboardingModule !== 'undefined') {
+    // Public portal requires no user login; always keep dashboard active
+    if (DOM.dashboardScreen) {
+      DOM.dashboardScreen.classList.add('active');
+      DOM.dashboardScreen.style.display = 'flex';
+    }
+    state.currentScreen = 'dashboard-screen';
+    if (typeof OnboardingModule !== 'undefined') {
       OnboardingModule.renderAll();
     }
   }
@@ -1116,164 +1099,14 @@
   }
 
   // =========================================================================
-  // 6. SPLASH SCREEN PROGRESS SIMULATOR
+  // 6 & 7. PUBLIC NO-LOGIN PORTAL MODE (Admin Login Only for Map Edits)
   // =========================================================================
   function initSplashScreen() {
-    let progress = 0;
-    const stages = [
-      { at: 15, text: 'Synchronizing Campus Satellite Grid...' },
-      { at: 40, text: 'Connecting to Phagwara Node-26...' },
-      { at: 70, text: 'Indexing Indoor Corridors & Block Beacons...' },
-      { at: 92, text: 'Calibrating Spatial Vector Blueprints...' },
-      { at: 100, text: 'Spatial Grid Ready • Launching...' }
-    ];
-
-    const interval = setInterval(() => {
-      progress += Math.floor(Math.random() * 8) + 6;
-      if (progress > 100) progress = 100;
-
-      if (DOM.splashProgress) DOM.splashProgress.style.width = `${progress}%`;
-      if (DOM.splashPercent) DOM.splashPercent.textContent = `${progress}%`;
-
-      const currentStage = stages.find(s => progress <= s.at) || stages[stages.length - 1];
-      if (DOM.splashStatusText && currentStage) {
-        DOM.splashStatusText.textContent = currentStage.text;
-      }
-
-      if (progress >= 100) {
-        clearInterval(interval);
-        if (state.currentScreen === 'splash-screen') {
-          setTimeout(() => {
-            switchScreen('login-screen');
-            showToast('Welcome to LPU NavKit! Please sign in or use Quick Demo.', 'info');
-          }, 500);
-        }
-      }
-    }, 120);
-
-    // Skip Button Event
-    if (DOM.splashSkipBtn) {
-      DOM.splashSkipBtn.addEventListener('click', () => {
-        clearInterval(interval);
-        switchScreen('login-screen');
-        showToast('Telemetry initialization bypassed.', 'info');
-      });
-    }
+    // Public portal opens directly without splash or user login gates.
   }
 
-  // =========================================================================
-  // 7. LOGIN SCREEN CONTROLLER & VALIDATION
-  // =========================================================================
   function initLogin() {
-    // Quick Demo Autofill button
-    if (DOM.quickDemoFillBtn) {
-      DOM.quickDemoFillBtn.addEventListener('click', () => {
-        if (DOM.regInput) DOM.regInput.value = '12214589';
-        if (DOM.passwordInput) DOM.passwordInput.value = 'pass123';
-        if (DOM.regError) DOM.regError.textContent = '';
-        if (DOM.passError) DOM.passError.textContent = '';
-        showToast('Demo Credentials populated (Reg: 12214589)', 'success');
-      });
-    }
-
-    // Role switcher
-    DOM.roleButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        DOM.roleButtons.forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        const role = btn.getAttribute('data-role');
-        state.currentUser.role = role;
-        if (role === 'faculty') {
-          if (DOM.regInput) DOM.regInput.placeholder = 'e.g. 24890 (Employee ID)';
-          showToast('Switched to Faculty Portal access mode.', 'info');
-        } else {
-          if (DOM.regInput) DOM.regInput.placeholder = 'e.g. 12214589';
-        }
-      });
-    });
-
-    // Password visibility toggle
-    if (DOM.togglePassBtn && DOM.passwordInput) {
-      DOM.togglePassBtn.addEventListener('click', () => {
-        const isPassword = DOM.passwordInput.type === 'password';
-        DOM.passwordInput.type = isPassword ? 'text' : 'password';
-        DOM.togglePassBtn.innerHTML = isPassword
-          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'
-          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
-      });
-    }
-
-    // Forgot password hint
-    if (DOM.forgotPasswordLink) {
-      DOM.forgotPasswordLink.addEventListener('click', (e) => {
-        e.preventDefault();
-        showToast('Demo Environment: Use Reg: 12214589 and Pass: pass123', 'info');
-      });
-    }
-
-    // Login Form Submit
-    if (DOM.loginForm) {
-      DOM.loginForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        let isValid = true;
-
-        const regVal = DOM.regInput ? DOM.regInput.value.trim() : '';
-        const passVal = DOM.passwordInput ? DOM.passwordInput.value.trim() : '';
-
-        // Validation
-        if (!regVal) {
-          if (DOM.regError) DOM.regError.textContent = 'Please enter your Registration Number';
-          isValid = false;
-        } else if (regVal.length < 5) {
-          if (DOM.regError) DOM.regError.textContent = 'Registration Number must be at least 5 characters';
-          isValid = false;
-        } else {
-          if (DOM.regError) DOM.regError.textContent = '';
-        }
-
-        if (!passVal) {
-          if (DOM.passError) DOM.passError.textContent = 'Please enter your password';
-          isValid = false;
-        } else if (passVal.length < 4) {
-          if (DOM.passError) DOM.passError.textContent = 'Password must be at least 4 characters';
-          isValid = false;
-        } else {
-          if (DOM.passError) DOM.passError.textContent = '';
-        }
-
-        if (!isValid) return;
-
-        // Visual loading state
-        const btnText = DOM.loginSubmitBtn.querySelector('.btn-text');
-        const btnIcon = DOM.loginSubmitBtn.querySelector('.btn-icon');
-        const btnSpinner = DOM.loginSubmitBtn.querySelector('.btn-spinner');
-
-        if (btnText) btnText.textContent = 'Verifying Matrix Credentials...';
-        if (btnIcon) btnIcon.classList.add('hidden');
-        if (btnSpinner) btnSpinner.classList.remove('hidden');
-        DOM.loginSubmitBtn.disabled = true;
-
-        setTimeout(() => {
-          // Reset button
-          if (btnText) btnText.textContent = 'Authenticate & Enter';
-          if (btnIcon) btnIcon.classList.remove('hidden');
-          if (btnSpinner) btnSpinner.classList.add('hidden');
-          DOM.loginSubmitBtn.disabled = false;
-
-          // Transition to Dashboard
-          state.currentUser.regNumber = regVal;
-          if (DOM.displayUserName) {
-            DOM.displayUserName.textContent = state.currentUser.role === 'faculty' ? 'Prof. Vikram S.' : 'Aarav Sharma';
-          }
-          switchScreen('dashboard-screen');
-          showToast(`Welcome, ${state.currentUser.role === 'faculty' ? 'Prof. Vikram' : 'Aarav'}! Campus Grid Synchronized.`, 'success');
-        }, 700);
-      });
-    }
+    // User login removed; only Administrator Map Editor authentication is protected.
   }
 
   // =========================================================================
@@ -3556,7 +3389,7 @@
 
     renderHeroDashboard(stats) {
       if (DOM.onbUserName) {
-        DOM.onbUserName.textContent = (state.currentUser && state.currentUser.name) ? state.currentUser.name : 'Aarav';
+        DOM.onbUserName.textContent = 'LPU Campus';
       }
       if (DOM.onbHeroPercent) {
         DOM.onbHeroPercent.textContent = `${stats.percent}%`;
@@ -4940,14 +4773,8 @@
 
     loadState: function() {
       try {
-        const savedProf = localStorage.getItem(this.STORAGE_PROFILE_KEY);
-        if (savedProf) {
-          const parsed = JSON.parse(savedProf);
-          state.currentUser = Object.assign({}, state.currentUser, parsed);
-        }
-      } catch (e) {
-        console.warn('Could not parse saved student profile:', e);
-      }
+        localStorage.removeItem(this.STORAGE_PROFILE_KEY);
+      } catch (e) {}
 
       try {
         const savedPref = localStorage.getItem(this.STORAGE_PREF_KEY);
@@ -4959,7 +4786,7 @@
         console.warn('Could not parse saved user preferences:', e);
       }
 
-      this.selectedAvatarPath = state.currentUser.avatar || 'assets/images/student-avatar.svg';
+      this.selectedAvatarPath = 'assets/icons/logo.svg';
     },
 
     saveProfileState: function() {
@@ -5006,42 +4833,10 @@
     },
 
     renderOverview: function() {
-      const u = state.currentUser;
       if (typeof IntegratedAppModule !== 'undefined' && typeof IntegratedAppModule.renderWelcomeHero === 'function') {
         IntegratedAppModule.renderWelcomeHero();
       }
-      if (DOM.profCardAvatar) DOM.profCardAvatar.src = u.avatar || 'assets/images/student-avatar.svg';
-      if (DOM.profCardName) DOM.profCardName.textContent = u.name || 'Aarav Sharma';
-      if (DOM.profCardReg) DOM.profCardReg.textContent = u.regNumber || '12214589';
-      if (DOM.profCardProgram) DOM.profCardProgram.textContent = u.program || 'B.Tech (CSE - AI & ML)';
-      if (DOM.profCardSchool) DOM.profCardSchool.textContent = u.school || 'School of Computer Science & Engg';
-      if (DOM.profCardSemester) DOM.profCardSemester.textContent = u.semester || 'Semester 3 (Fall 2024)';
-
-      let resLabel = '';
-      if (u.residence === 'hosteller') {
-        const blk = u.hostelBlock || 'BH-4';
-        const rm = u.hostelRoom || 'Room 412';
-        resLabel = `Hosteller: ${blk} ${rm}`;
-      } else {
-        resLabel = `Day-Scholar: ${u.commuterRoute || 'Route S-1 (Phagwara Express)'}`;
-      }
-      if (DOM.profCardResidence) DOM.profCardResidence.textContent = resLabel;
-
-      // Update Topbar avatar & name synchronization
-      if (DOM.topbarQuickAvatar) DOM.topbarQuickAvatar.src = u.avatar || 'assets/images/student-avatar.svg';
-      const topbarAvatar = document.querySelector('#topbar-profile-trigger .topbar-avatar');
-      if (topbarAvatar) topbarAvatar.src = u.avatar || 'assets/images/student-avatar.svg';
-      if (DOM.displayUserName) DOM.displayUserName.textContent = u.name ? u.name.split(' ')[0] : 'Aarav';
-
-      // Completion telemetry
-      const comp = this.calculateCompletion();
-      if (DOM.profCompletionPct) DOM.profCompletionPct.textContent = comp.percent + '%';
-      if (DOM.profCompletionFill) DOM.profCompletionFill.style.width = comp.percent + '%';
-      if (DOM.profCompletionText) {
-        DOM.profCompletionText.textContent = comp.percent === 100 
-          ? '9 of 9 profile credentials verified and active' 
-          : `${comp.filled} of ${comp.total} credentials configured (${comp.percent}%)`;
-      }
+      if (DOM.displayUserName) DOM.displayUserName.textContent = 'LPU NavKit';
     },
 
     renderStats: function() {
@@ -5077,35 +4872,7 @@
     },
 
     renderEditForm: function() {
-      const u = state.currentUser;
-      if (DOM.inputProfName) DOM.inputProfName.value = u.name || '';
-      if (DOM.inputProfReg) DOM.inputProfReg.value = u.regNumber || '12214589';
-      if (DOM.inputProfProgram) DOM.inputProfProgram.value = u.program || '';
-      if (DOM.inputProfSchool) DOM.inputProfSchool.value = u.school || '';
-      if (DOM.inputProfSemester) DOM.inputProfSemester.value = u.semester || 'Semester 3 (Fall 2024)';
-
-      this.selectedAvatarPath = u.avatar || 'assets/images/student-avatar.svg';
-      this.updateAvatarSelection(this.selectedAvatarPath);
-
-      // Residence radio
-      const hostellerRadio = document.getElementById('residence-hosteller');
-      const dsRadio = document.getElementById('residence-day-scholar');
-      if (u.residence === 'day-scholar') {
-        if (dsRadio) dsRadio.checked = true;
-        if (DOM.profHostelFields) DOM.profHostelFields.classList.add('hidden');
-        if (DOM.profDayScholarFields) DOM.profDayScholarFields.classList.remove('hidden');
-      } else {
-        if (hostellerRadio) hostellerRadio.checked = true;
-        if (DOM.profHostelFields) DOM.profHostelFields.classList.remove('hidden');
-        if (DOM.profDayScholarFields) DOM.profDayScholarFields.classList.add('hidden');
-      }
-
-      if (DOM.inputProfHostelBlock) DOM.inputProfHostelBlock.value = u.hostelBlock || 'BH-4';
-      if (DOM.inputProfHostelRoom) DOM.inputProfHostelRoom.value = u.hostelRoom || 'Room 412';
-      if (DOM.inputProfBusRoute) DOM.inputProfBusRoute.value = u.commuterRoute || 'Route S-1 (Phagwara Express)';
-      if (DOM.inputProfEmail) DOM.inputProfEmail.value = u.email || 'aarav.12214589@lpu.in';
-      if (DOM.inputProfPhone) DOM.inputProfPhone.value = u.phone || '+91 98765 43210';
-      if (DOM.inputProfEmergency) DOM.inputProfEmergency.value = u.emergencyContact || '+91 91234 56789 (Parent)';
+      // Public portal has no personal student edit form
     },
 
     updateAvatarSelection: function(avatarPath) {
@@ -5479,25 +5246,6 @@
       if (DOM.btnOpenTermsModal && DOM.modalTermsNavkit) {
         DOM.btnOpenTermsModal.addEventListener('click', () => {
           DOM.modalTermsNavkit.classList.remove('hidden');
-        });
-      }
-
-      // Logout Handlers (Confirm Modal)
-      const openLogoutModal = () => {
-        if (DOM.modalLogoutConfirm) {
-          DOM.modalLogoutConfirm.classList.remove('hidden');
-        }
-      };
-
-      if (DOM.btnHeaderLogout) DOM.btnHeaderLogout.addEventListener('click', openLogoutModal);
-      if (DOM.btnOpenLogoutModal) DOM.btnOpenLogoutModal.addEventListener('click', openLogoutModal);
-
-      if (DOM.btnConfirmLogout) {
-        DOM.btnConfirmLogout.addEventListener('click', () => {
-          if (DOM.modalLogoutConfirm) DOM.modalLogoutConfirm.classList.add('hidden');
-          switchScreen('login-screen');
-          switchTab('tab-home');
-          showToast('Student session terminated. Demo profile stored in browser cache.', 'info');
         });
       }
     }
@@ -6525,19 +6273,6 @@
     if (DOM.btnAboutApp) {
       DOM.btnAboutApp.addEventListener('click', () => {
         showToast('LPU NavKit v1.0 • Built with Vanilla JS, HTML5 & CSS3. All data simulated.', 'info');
-      });
-    }
-
-    // Logout Button (Legacy trigger redirected to confirmation modal)
-    if (DOM.btnLogout) {
-      DOM.btnLogout.addEventListener('click', () => {
-        if (DOM.modalLogoutConfirm) {
-          DOM.modalLogoutConfirm.classList.remove('hidden');
-        } else {
-          switchScreen('login-screen');
-          switchTab('tab-home');
-          showToast('Disconnected from student session.', 'info');
-        }
       });
     }
 
@@ -10390,38 +10125,28 @@ const CampusNavigatorModule = {
     },
 
     renderWelcomeHero: function() {
-      const user = state.currentUser || {};
       const hour = new Date().getHours();
       let greeting = 'Good Morning';
       if (hour >= 12 && hour < 17) greeting = 'Good Afternoon';
       else if (hour >= 17) greeting = 'Good Evening';
 
       if (DOM.homeWelcomeTimeGreeting) DOM.homeWelcomeTimeGreeting.textContent = greeting;
-      if (DOM.greetingText) DOM.greetingText.textContent = `${greeting},`;
+      if (DOM.greetingText) DOM.greetingText.textContent = 'Open Campus Guide';
 
-      const name = user.name || 'Aarav Sharma';
-      if (DOM.homeWelcomeName) DOM.homeWelcomeName.textContent = name;
-      if (DOM.displayUserName) DOM.displayUserName.textContent = name.split(' ')[0] || name;
-      if (DOM.sidebarUserName) DOM.sidebarUserName.textContent = name;
+      if (DOM.homeWelcomeName) DOM.homeWelcomeName.textContent = 'LPU NavKit';
+      if (DOM.displayUserName) DOM.displayUserName.textContent = 'LPU NavKit';
+      if (DOM.sidebarUserName) DOM.sidebarUserName.textContent = 'Public Campus Access';
+      if (DOM.sidebarUserReg) DOM.sidebarUserReg.textContent = 'No Login Required';
+      if (DOM.homeWelcomeProgram) DOM.homeWelcomeProgram.textContent = 'Campus Map, Building Finder & Campus Services • No Login Required';
+      if (DOM.sidebarUserProgram) DOM.sidebarUserProgram.textContent = 'Phagwara Main Campus';
 
-      const reg = user.regNumber ? `Reg: ${user.regNumber}` : 'Reg: 12214589';
-      if (DOM.sidebarUserReg) DOM.sidebarUserReg.textContent = reg;
-
-      const program = user.program || 'B.Tech (CSE - AI & ML)';
-      const sem = user.semester || 'Semester 3';
-      const residence = user.residence === 'day-scholar' ? 'Day Scholar' : 'Hosteller (BH-4)';
-      const programMeta = `${program} • ${sem} • ${residence}`;
-      if (DOM.homeWelcomeProgram) DOM.homeWelcomeProgram.textContent = programMeta;
-      if (DOM.sidebarUserProgram) DOM.sidebarUserProgram.textContent = `${program} • ${sem}`;
-
-      const avatar = user.avatar || 'assets/images/student-avatar.svg';
-      if (DOM.homeWelcomeAvatarImg) DOM.homeWelcomeAvatarImg.src = avatar;
-      if (DOM.sidebarUserAvatar) DOM.sidebarUserAvatar.src = avatar;
+      const iconPath = 'assets/icons/logo.svg';
+      if (DOM.homeWelcomeAvatarImg) DOM.homeWelcomeAvatarImg.src = iconPath;
+      if (DOM.sidebarUserAvatar) DOM.sidebarUserAvatar.src = iconPath;
       if (DOM.topbarProfileTrigger) {
         const topImg = DOM.topbarProfileTrigger.querySelector('img');
-        if (topImg) topImg.src = avatar;
+        if (topImg) topImg.src = iconPath;
       }
-      if (DOM.topbarQuickAvatarImg) DOM.topbarQuickAvatarImg.src = avatar;
     },
 
     renderRecentSearchesBar: function() {
@@ -10645,18 +10370,6 @@ const CampusNavigatorModule = {
         });
       }
 
-      // Sidebar Logout
-      if (DOM.btnSidebarLogout) {
-        DOM.btnSidebarLogout.addEventListener('click', () => {
-          if (typeof ProfileModule !== 'undefined' && typeof ProfileModule.openLogoutConfirmModal === 'function') {
-            ProfileModule.openLogoutConfirmModal();
-          } else {
-            switchScreen('login-screen');
-            showToast('Session logged out successfully.', 'info');
-          }
-        });
-      }
-
       // Welcome hero clicks
       if (DOM.homeWelcomeAvatarWrap) {
         DOM.homeWelcomeAvatarWrap.addEventListener('click', () => {
@@ -10731,6 +10444,15 @@ const CampusNavigatorModule = {
             switchTab('tab-profile');
             if (typeof ProfileModule !== 'undefined' && typeof ProfileModule.openPreferencesModal === 'function') {
               ProfileModule.openPreferencesModal();
+            }
+          } else if (target === 'admin-editor') {
+            switchTab('tab-campus-navigator');
+            if (window.AdminMapEditor) {
+              if (window.AdminMapEditor.authToken) {
+                window.AdminMapEditor.enterAdminMode();
+              } else {
+                window.AdminMapEditor.openLoginModal();
+              }
             }
           } else if (target) {
             switchTab(target);

@@ -12990,37 +12990,56 @@ body.high-contrast-mode .prof-account-card {
 /* ========================================================================== */
 @media (min-width: 900px) {
   body.cn-tab-active .app-viewport {
-    max-width: min(1380px, calc(100vw - 32px));
+    max-width: min(1440px, 100vw);
     width: 100%;
-    margin: 12px auto 20px;
-    border-radius: var(--radius-xl);
-    min-height: calc(100vh - 86px);
+    margin: 0 auto;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100dvh;
     overflow: hidden;
-    border: 1px solid rgba(0, 242, 254, 0.2);
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(0, 242, 254, 0.15);
   }
 
   body.cn-tab-active .main-content-scroll {
     padding: 0 !important;
+    overflow: hidden !important;
   }
 
   body.cn-tab-active #tab-campus-navigator.cn-immersive-workspace {
-    height: calc(100vh - 120px) !important;
-    min-height: 600px !important;
+    height: 100% !important;
+    min-height: 0 !important;
     border-radius: 0 !important;
   }
 }
 
+@media (min-width: 1024px) {
+  .app-viewport {
+    max-width: min(1440px, 100vw);
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  #dashboard-screen,
+  #dashboard-screen.active {
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    min-height: 0;
+    flex: 1 1 100%;
+    overflow: hidden;
+  }
+}
+
 /* ========================================================================== */
-/* MOBILE & SMALL PHONE DISPLAY FIT ENHANCEMENTS (<= 768px / 320px-480px)     */
+/* STABLE BOTTOM TAB BAR & SHELL LOCK FOR ALL SCREEN WIDTHS <= 1023PX         */
 /* ========================================================================== */
-@media (max-width: 768px) {
-  /* Remove desktop preview banner on phones to reclaim full viewport height */
+@media (max-width: 1023px) {
   .desktop-banner {
     display: none !important;
   }
 
-  /* Lock shell strictly to mobile viewport so bottom navigation stays pinned */
   .app-viewport {
     max-width: 100% !important;
     width: 100% !important;
@@ -13054,6 +13073,61 @@ body.high-contrast-mode .prof-account-card {
     overflow: hidden !important;
   }
 
+  .dashboard-body-layout {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden !important;
+  }
+
+  .main-content-scroll {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    padding: 12px 12px calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Permanently fixed bottom navigation bar: always reachable without scrolling */
+  .bottom-nav-bar {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 2px 6px env(safe-area-inset-bottom, 0px) !important;
+    z-index: 950 !important;
+    transform: none !important;
+  }
+
+  body.cn-tab-active .main-content-scroll {
+    padding: 0 0 calc(58px + env(safe-area-inset-bottom, 0px)) 0 !important;
+    overflow: hidden !important;
+  }
+
+  body.cn-tab-active #tab-campus-navigator.cn-immersive-workspace {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    flex: 1 1 100% !important;
+    border-radius: 0 !important;
+  }
+
+  .onb-nav-bar,
+  .help-nav-bar {
+    margin: -12px -12px 14px -12px !important;
+    padding: 10px 12px !important;
+    gap: 6px;
+  }
+}
+
+/* ========================================================================== */
+/* MOBILE & SMALL PHONE DISPLAY FIT ENHANCEMENTS (<= 768px / 320px-480px)     */
+/* ========================================================================== */
+@media (max-width: 768px) {
   /* Crisp compact single-row top header bar on phone screens */
   .app-topbar {
     height: 52px;
@@ -13134,38 +13208,10 @@ body.high-contrast-mode .prof-account-card {
     white-space: nowrap;
   }
 
-  .dashboard-body-layout {
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    height: auto !important;
-    overflow: hidden !important;
-  }
-
-  .main-content-scroll {
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    height: 100% !important;
-    padding: 12px 12px 18px !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-  }
-
   .tab-pane,
   .tab-pane > * {
     min-width: 0;
     max-width: 100%;
-  }
-
-  /* Bottom navigation pinned reliably inside viewport */
-  .bottom-nav-bar {
-    position: relative !important;
-    bottom: auto !important;
-    left: auto !important;
-    right: auto !important;
-    flex-shrink: 0 !important;
-    height: 58px !important;
-    padding: 2px 4px !important;
-    z-index: 40;
   }
 
   /* Home & Notification layout containment on phone screens */
@@ -13194,27 +13240,6 @@ body.high-contrast-mode .prof-account-card {
   .notif-card-footer {
     flex-wrap: wrap;
     gap: 8px;
-  }
-
-  .onb-nav-bar,
-  .help-nav-bar {
-    margin: -12px -12px 14px -12px !important;
-    padding: 10px 12px !important;
-    gap: 6px;
-  }
-
-  /* Campus Navigator fills remaining phone height cleanly */
-  body.cn-tab-active .main-content-scroll {
-    padding: 0 !important;
-    overflow: hidden !important;
-  }
-
-  body.cn-tab-active #tab-campus-navigator.cn-immersive-workspace {
-    height: 100% !important;
-    min-height: 0 !important;
-    max-height: 100% !important;
-    flex: 1 1 100% !important;
-    border-radius: 0 !important;
   }
 
   .cn-floating-top-bar {

@@ -171,8 +171,11 @@
       const modal = document.getElementById('admin-auth-modal');
       const errBox = document.getElementById('admin-login-error');
       if (errBox) errBox.style.display = 'none';
-      if (modal) modal.style.display = 'flex';
       const userInp = document.getElementById('admin-auth-username');
+      const passInp = document.getElementById('admin-auth-password');
+      if (userInp) userInp.value = '';
+      if (passInp) passInp.value = '';
+      if (modal) modal.style.display = 'flex';
       if (userInp) setTimeout(() => userInp.focus(), 100);
     },
 
@@ -319,6 +322,11 @@
 
       this.isAdminMode = false;
       this.selectedBuildingId = null;
+      this.authToken = '';
+      try {
+        sessionStorage.removeItem('lpu_navkit_admin_token');
+        localStorage.removeItem('lpu_navkit_admin_token');
+      } catch (e) {}
       document.body.classList.remove('admin-mode-active', 'admin-drawer-collapsed');
       this.unbindMapEditorInteractions();
       if (window.CampusNavigatorModule && window.CampusNavigatorModule.map) {
@@ -1507,6 +1515,7 @@
       // 1. Launch Buttons (Desktop Sidebar + Map Mode Pill)
       const btnLaunchPill = document.getElementById('btn-admin-editor-launch');
       const btnSidebarAdmin = document.getElementById('btn-sidebar-admin-editor');
+      const btnSettingsAdmin = document.getElementById('btn-settings-admin-editor');
 
       const onLaunch = () => {
         if (this.authToken) {
@@ -1518,6 +1527,7 @@
 
       if (btnLaunchPill) btnLaunchPill.addEventListener('click', onLaunch);
       if (btnSidebarAdmin) btnSidebarAdmin.addEventListener('click', onLaunch);
+      if (btnSettingsAdmin) btnSettingsAdmin.addEventListener('click', onLaunch);
 
       // 2. Admin Auth Modal Controls
       const formLogin = document.getElementById('admin-login-form');
